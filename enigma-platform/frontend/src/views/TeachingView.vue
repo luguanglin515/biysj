@@ -319,6 +319,63 @@ const records = ref([])
 const totalRecords = ref(0)
 const saving = ref(false)
 
+/* ---------- 实验记录对比：勾选两条，逐字段并排 ---------- */
+const comparePick = ref([])
+
+function togglePick(id) {
+  const i = comparePick.value.indexOf(id)
+  if (i >= 0) {
+    comparePick.value.splice(i, 1)
+    return
+  }
+  if (comparePick.value.length >= 2) comparePick.value.shift()
+  comparePick.value.push(id)
+}
+
+const show = (v) => {
+  if (v === undefined) return '—'
+  if (v === null) return '—'
+  if (typeof v === 'object') {
+    return Object.entries(v)
+      .map(([k, x]) => `${k}=${typeof x === 'object' && x !== null ? JSON.stringify(x) : x}`)
+      .join(' ')
+  }
+  return String(v)
+}
+
+const compareRows = computed(() => {
+  const picked = comparePick.value
+    .map((id) => records.value.find((r) => r.id === id))
+    .filter(Boolean)
+  if (picked.length !== 2) return []
+  const [a, b] = picked
+  const keys = []
+  const addKeys = (section, obj) => {
+    Object.keys(obj || {}).forEach((k) => {
+      const key = `${section}·${k}`
+      if (!keys.includes(key)) keys.push(key)
+    })
+  }
+  addKeys('参数', a.params)
+  addKeys('参数', b.params)
+  addKeys('结果', a.result)
+  addKeys('结果', b.result)
+  const pick = (rec, key) => {
+    const [section, k] = key.split('·')
+    const obj = section === '参数' ? rec.params : rec.result
+    return show(obj ? obj[k] : undefined)
+  }
+  return keys.map((key) => {
+    const left = pick(a, key)
+    const right = pick(b, key)
+    return { key, left, right, diff: left !== right }
+  })
+})
+
+const comparePair = computed(() =>
+  comparePick.value.map((id) => records.value.find((r) => r.id === id)).filter(Boolean)
+)
+
 function snapshot() {
   switch (current.value) {
     case 'caesar':
@@ -999,6 +1056,49 @@ watch(current, (v) => {
         </button>
       </div>
 
+      <div v-if="compareRows.length" class="rec-compare">
+        <div class="rec-top">
+          <b>对比所选两条记录</b>
+          <span class="dim" style="margin-left: 8px">
+            A {{ comparePair[0]?.created_at }} · B {{ comparePair[1]?.created_at }}
+          </span>
+          <button class="sm ghost" style="margin-left: auto" @click="comparePick = []">
+            退出对比
+          </button>
+        </div>
+        <table style="width: 100%; border-collapse: collapse; font-size: 12px">
+          <thead>
+            <tr>
+              <th style="text-align: left; padding: 4px 6px; width: 22%">字段</th>
+              <th style="text-align: left; padding: 4px 6px">记录 A</th>
+              <th style="text-align: left; padding: 4px 6px">记录 B</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="row in compareRows" :key="row.key">
+              <td style="padding: 4px 6px; border-top: 1px solid var(--line)">{{ row.key }}</td>
+              <td
+                class="mono"
+                style="padding: 4px 6px; border-top: 1px solid var(--line); background: #fff7ed"
+                :style="row.diff ? '' : 'background: transparent'"
+              >
+                {{ row.left }}
+              </td>
+              <td
+                class="mono"
+                style="padding: 4px 6px; border-top: 1px solid var(--line); background: #fff7ed"
+                :style="row.diff ? '' : 'background: transparent'"
+              >
+                {{ row.right }}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="dim" style="margin-top: 6px; font-size: 12px">
+          底色标出的是两条记录不一致的字段；一致的行保持透明。
+        </div>
+      </div>
+
       <div v-if="!records.length" class="rec-empty">
         还没有记录。运行上面的实验后点「保存本次结果」，参数与数据会自动带上。
       </div>
@@ -1006,6 +1106,13 @@ watch(current, (v) => {
       <div v-else class="rec-list">
         <div v-for="r in records" :key="r.id" class="rec-item">
           <div class="rec-top">
+            <input
+              type="checkbox"
+              :checked="comparePick.includes(r.id)"
+              style="margin-right: 6px"
+              title="勾选两条记录用于对比"
+              @change="togglePick(r.id)"
+            />
             <span class="mono dim">{{ r.created_at }}</span>
             <button class="sm ghost" @click="removeRecord(r.id)">删除</button>
           </div>
