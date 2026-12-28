@@ -6,6 +6,37 @@ import api from '../api'
 const store = useEnigmaStore()
 const current = ref('caesar')
 
+// ---------- 3D 演示台 ----------
+const frame = ref(null)
+const stageReady = ref(false)
+const stageNote = ref('运行实验后，配置会自动同步到上面的 3D 机器。')
+
+function api3d() {
+  const win = frame.value?.contentWindow
+  return win && win.__enigmaEmbed ? win.__enigmaEmbed : null
+}
+
+function view3d(key) {
+  api3d()?.goView(key)
+}
+
+function syncStage(cfg, text) {
+  const a = api3d()
+  if (!a) return
+  a.apply(cfg)
+  if (text) a.message(text)
+  stageNote.value = `已同步：转子 ${cfg.rotors.join('-')} · 窗口 ${cfg.pos} · 环 ${cfg.rings} · 反射器 ${cfg.reflector}${cfg.plugs ? ' · 插线 ' + cfg.plugs : ''}`
+}
+
+function stageOff(note) {
+  stageNote.value = note
+}
+
+function onStageLoad() {
+  stageReady.value = true
+  view3d('machine')
+}
+
 const experiments = [
   {
     id: 'caesar', n: '01', title: '单表替换密码', sub: '凯撒密码为什么不堪一击',
@@ -72,6 +103,7 @@ async function runCaesar() {
   caesarOut.value = r.result
   const f = await api.frequency(r.result)
   caesarFreq.value = f.rows.slice(0, 8)
+  stageOff('凯撒密码是纸笔替换，不需要密码机；3D 舞台保持整机视图。')
 }
 
 // ---------- 实验 2 ----------
@@ -84,6 +116,7 @@ async function runRotorMap() {
   const r = await api.rotorMap(rotorPick.value, rotorPos.value, rotorRing.value)
   rotorRows.value = r.rows
   store.trackRotor(rotorPick.value)
+  stageOff('单转子实验用「固定映射表」演示；3D 机器是标准三转子结构，因此本实验不上机。')
 }
 
 // ---------- 实验 3 ----------
@@ -107,6 +140,11 @@ async function runStepExp() {
     after: d.step?.after?.join('') || '',
   }))
   if (stepRows.value.length) api.unlock('stepping_witness').catch(() => {})
+  syncStage(
+    { rotors: ['I', 'II', 'III'], pos: 'AAA', rings: 'AAA', reflector: 'B', plugs: '' },
+    stepInput.value,
+  )
+  view3d('wheels')
 }
 
 // ---------- 实验 4 ----------
@@ -129,6 +167,14 @@ async function runMulti() {
     rotors: rotors.join(' '),
     output: r.result,
     details: r.details,
+  }
+  if (rotors.length === 3) {
+    syncStage(
+      { rotors, pos: 'AAA', rings: 'AAA', reflector: 'B', plugs: '' },
+      multiText.value,
+    )
+  } else {
+    stageOff('3D 机器固定为三转子（或四转子 M4），所以 1 / 2 转子的对比只看上表数据。')
   }
 }
 
@@ -178,6 +224,12 @@ async function runReflector() {
     pairs.push({ in: text[i], out: enc.result[i], same: text[i] === enc.result[i] })
   }
   reflectCompare.value = pairs
+
+  syncStage(
+    { rotors: ['I', 'II', 'III'], pos: 'AAA', rings: 'AAA', reflector: reflectorPick.value, plugs: '' },
+    text,
+  )
+  view3d('current')
 }
 
 // ---------- 实验 6 ----------
@@ -199,6 +251,11 @@ async function runPlugCompare() {
     with: withPlug.result,
     before: plugText.value.toUpperCase().replace(/[^A-Z]/g, ''),
   }
+  syncStage(
+    { rotors: ['I', 'II', 'III'], pos: 'AAA', rings: 'AAA', reflector: 'B', plugs: plugSpec.value },
+    plugText.value,
+  )
+  view3d('plugs')
 }
 
 // ---------- 实验 7 ----------
@@ -227,6 +284,17 @@ async function advanceStep() {
   })
   doublePos.value = r.positions_after
   if (h.reason.includes('双步进')) api.unlock('double_step_found').catch(() => {})
+  syncStage(
+    {
+      rotors: ['I', 'II', 'III'],
+      pos: r.positions_after.join(''),
+      rings: 'AAA',
+      reflector: 'B',
+      plugs: '',
+    },
+    'A'.repeat(stepHistory.value.length),
+  )
+  view3d('pawls')
 }
 
 // ---------- 实验 8 ----------
@@ -236,6 +304,7 @@ const ksResult = ref(null)
 async function runKeyspace() {
   const r = await api.keyspace(ks.value)
   ksResult.value = r
+  stageOff('密钥空间是纯计算量，3D 舞台保持当前机位不变。')
 }
 
 const fmt = (n) => {
@@ -472,6 +541,27 @@ watch(current, (v) => {
       </aside>
 
       <section class="content">
+        <div class="stage-card">
+          <div class="stage-head">
+            <span class="tag brass">3D 演示台</span>
+            <div class="row" style="margin-left: auto">
+              <button class="ghost sm" @click="view3d('machine')">整机</button>
+              <button class="ghost sm" @click="view3d('wheels')">转子</button>
+              <button class="ghost sm" @click="view3d('current')">电流</button>
+              <button class="ghost sm" @click="view3d('pawls')">步进</button>
+            </div>
+          </div>
+          <iframe
+            ref="frame"
+            class="stage-frame"
+            src="/enigma/index.html?embed=1"
+            title="3D 演示台"
+            allow="fullscreen"
+            @load="onStageLoad"
+          />
+          <p class="stage-note">{{ stageNote }}</p>
+        </div>
+
         <div class="guide">
           <div class="guide-head">
             <span class="tag brass">实验 {{ activeExp.n }} · 指导</span>
@@ -945,6 +1035,38 @@ watch(current, (v) => {
   display: flex;
   flex-direction: column;
   gap: 6px;
+}
+
+/* ---------- 3D 演示台 ---------- */
+.stage-card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  padding: 12px 14px 10px;
+  margin-bottom: 14px;
+}
+
+.stage-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.stage-frame {
+  display: block;
+  width: 100%;
+  height: 280px;
+  border: 0;
+  border-radius: 8px;
+  background: #0b0d10;
+}
+
+.stage-note {
+  margin: 8px 0 0;
+  font-size: 11.5px;
+  color: var(--text-faint);
+  line-height: 1.7;
 }
 
 /* ---------- 实验指导 ---------- */
