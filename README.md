@@ -12,6 +12,7 @@
 | `docs/项目背景.md` | 题目背景与方案要点整理 |
 | `docs/陆光林_选题开题报告.docx` | 选题与开题报告 |
 | `docs/LaTeX写作模板.zip` | 玉溪师范学院论文/开题报告 LaTeX 模板 |
+| `docs/实验记录.md` | 运行、模块核对与小范围测试的如实记录 |
 | `enigma-platform/` | 平台源码（Vue 3 + Vite / FastAPI / SQLite） |
 | `enigma-platform/docs/proposal/` | 开题报告生成脚本与各版本文档 |
 | `enigma-platform/docs/thesis/` | 毕业论文（Word 版）源稿、图表、构建脚本与成品 |
