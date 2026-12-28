@@ -18,7 +18,7 @@
 .model-stage {
   position: relative;
   width: 100%;
-  height: 100vh;
+  height: calc(100vh - 62px);
   background: #0b0d10;
   overflow: hidden;
 }

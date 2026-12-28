@@ -1,533 +1,420 @@
 <script setup>
-import { computed, onMounted, ref, watch } from 'vue'
-import { useEnigmaStore } from '../stores/enigma'
+import { computed, onMounted, ref } from 'vue'
 import api from '../api'
-import ExplodedMachine from '../components/ExplodedMachine.vue'
-import RotorAnatomy from '../components/RotorAnatomy.vue'
-import ReflectorWiring from '../components/ReflectorWiring.vue'
+import { useEnigmaStore } from '../stores/enigma'
 
 const store = useEnigmaStore()
+const frame = ref(null)
+const ready = ref(false)
+const tab = ref('views')
 
-const data = ref({ layers: [], rotors: [], reflector: null, plugboard: null })
-const activeId = ref('rotor-2')
-const exploded = ref(true)
-const traceLetter = ref('A')
-const trace = ref({ steps: [], input: '', output: '' })
-const pickedShell = ref(-1)
-const loading = ref(false)
+// 3D 视图预设（对应模型页自带的七个机位）
+const views = [
+  { key: 'machine', label: '整机', note: '盖板画成玻璃，能看到里面的转子与接线。' },
+  { key: 'board', label: '键与灯', note: '按下一个键，只有对应的那盏灯会亮。' },
+  { key: 'wheels', label: '转子', note: '拖动带齿的拨轮就能直接转动转子。' },
+  { key: 'plugs', label: '插线板', note: '点两个插孔连成一对，点已插线的字母可以拔掉。' },
+  { key: 'current', label: '电流', note: '琥珀色是去程，蓝色是回程；转子内是真实接线。' },
+  { key: 'pawls', label: '步进棘爪', note: '从机后看：棘爪落下缺口，才推动左边那只转子。' },
+  { key: 'apart', label: '转子拆解', note: '爆炸视图：三只转子分开展示，每只露出 26 根接线。' },
+]
+const activeView = ref('machine')
+const activeNote = computed(() => views.find((v) => v.key === activeView.value)?.note || '')
 
-const ALPHA = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')
+// 机壳开合
+const cover = ref('glass')
+const lid = ref('on')
 
-const DIR_LABEL = {
-  press: '按下',
-  in: '进',
-  forward: '正向',
-  reflect: '折返',
-  backward: '回程',
-  out: '出',
-  light: '点亮',
-}
-const dirLabel = (d) => DIR_LABEL[d] || d
+// 转子解剖
+const rotorName = ref('I')
+const rotorPos = ref('A')
+const rotorRing = ref('A')
+const anatomy = ref(null)
 
-const activeLayer = computed(() => data.value.layers.find((l) => l.id === activeId.value))
+// 反射器
+const reflector = ref('B')
+const refPairs = ref([])
 
-const activeRotorIdx = computed(() => {
-  const m = /^rotor-(\d+)$/.exec(activeId.value)
-  return m ? Number(m[1]) : -1
-})
+// 整机分层
+const layers = ref([])
 
-const activeRotor = computed(() =>
-  activeRotorIdx.value >= 0 ? data.value.rotors[activeRotorIdx.value] : null,
-)
-
-// 转子目前信号进入的那个外壳触点：用静态剖面的正向段自动定位
-const autoShell = computed(() => {
-  if (activeRotorIdx.value < 0) return -1
-  const step = (trace.value.steps || []).find(
-    (s) => s.layer === activeId.value && s.direction === 'forward',
-  )
-  return step ? step.input.charCodeAt(0) - 65 : -1
-})
-
-const activeShell = computed(() =>
-  pickedShell.value >= 0 ? pickedShell.value : autoShell.value,
-)
-
-// 插线板当前经过的那一对
-const plugPass = computed(() => {
-  const step = (trace.value.steps || []).find(
-    (s) => s.layer === 'plugboard' && s.direction === 'in',
-  )
-  return step && step.input !== step.output ? [step.input, step.output] : []
-})
-
-const plugPairs = computed(() => data.value.plugboard?.pairs || [])
-
-const layerNote = computed(() => {
-  const kind = activeLayer.value?.kind
-  const map = {
-    keyboard: '按下按键只是接通一条电路，真正的变换发生在后面几层。键盘本身不含任何密钥。',
-    plugboard: '插线板把字母两两交换，去程和回程各经过一次。它把密钥空间放大了约一千五百亿倍，却不改变转子的机械行为。',
-    rotor: '转子是唯一会转动的部分。每一只都包含三层：接线芯决定固定映射，字母环决定窗口显示什么，缺口环决定何时带动左边那只。',
-    reflector: '反射器把信号原路送回，这也是恩尼格玛「加密即解密」的根本原因；代价是任何字母都不能加密成它自己，这一条后来成了破译的突破口。',
-    lampboard: '灯板只负责显示结果。它和键盘之间没有任何电气连接——按下 A 时亮起的灯绝不可能是 A。',
-  }
-  return map[kind] || ''
-})
-
-async function load() {
-  loading.value = true
-  try {
-    data.value = await api.teardown(store.config)
-    await runTrace(traceLetter.value)
-    // 配置变了，之前手动点的触点可能已无意义
-    pickedShell.value = -1
-  } catch (e) {
-    store.notify(e.message, 'error')
-  } finally {
-    loading.value = false
-  }
+function api3d() {
+  const win = frame.value?.contentWindow
+  return win && win.__enigmaEmbed ? win.__enigmaEmbed : null
 }
 
-async function runTrace(letter) {
+function goView(key) {
+  activeView.value = key
+  api3d()?.goView(key)
+}
+
+function applyOpen() {
+  api3d()?.setOpen({ cover: cover.value, lid: lid.value })
+}
+
+async function loadAnatomy() {
   try {
-    trace.value = await api.teardownTrace(store.config, letter)
+    anatomy.value = await api.teardownRotor(
+      rotorName.value,
+      (rotorPos.value || 'A').toUpperCase(),
+      (rotorRing.value || 'A').toUpperCase(),
+    )
   } catch (e) {
     store.notify(e.message, 'error')
   }
 }
 
-function pickLetter(ch) {
-  traceLetter.value = ch
-  pickedShell.value = -1
-  runTrace(ch)
-}
-
-function rotatePosition(delta) {
-  const idx = activeRotorIdx.value
-  if (idx < 0) return
-  store.moveRotor(idx, delta)
-}
-
-function rotateRing(delta) {
-  const idx = activeRotorIdx.value
-  if (idx < 0) return
-  const code = store.rings[idx].charCodeAt(0) - 65
-  store.rings[idx] = String.fromCharCode(65 + ((code + delta + 26) % 26))
-}
-
-function plugCurve(p, i) {
-  const y1 = 18 + p.a_idx * 12.4
-  const y2 = 18 + p.b_idx * 12.4
-  const mid = 120
-  const bulge = 26 + Math.abs(p.a_idx - p.b_idx) * 2.2
-  return `M 26 ${y1} C ${mid - bulge} ${y1}, ${mid + bulge} ${y2}, 214 ${y2}`
-}
-
-watch(
-  () => [store.configVersion, store.positions.join(''), store.rings.join(''), store.reflector].join('|'),
-  load,
-)
-
-onMounted(async () => {
-  if (!store.rotorMeta.length) {
-    try {
-      await store.loadMeta()
-    } catch (e) {
-      store.notify(e.message, 'error')
-    }
+async function loadReflector() {
+  try {
+    const r = await api.teardownReflector(reflector.value)
+    refPairs.value = r.pairs
+  } catch (e) {
+    store.notify(e.message, 'error')
   }
-  await load()
+}
+
+async function loadLayers() {
+  try {
+    const r = await api.teardown({
+      rotors: ['I', 'II', 'III'],
+      positions: ['A', 'A', 'A'],
+      rings: ['A', 'A', 'A'],
+      reflector: 'B',
+      plugboard: {},
+    })
+    layers.value = r.layers
+  } catch (e) {
+    store.notify(e.message, 'error')
+  }
+}
+
+function onFrameLoad() {
+  ready.value = true
+  api3d()?.goView('machine')
+  applyOpen()
+}
+
+onMounted(() => {
+  loadAnatomy()
+  loadReflector()
+  loadLayers()
 })
 </script>
 
 <template>
-  <div class="page">
-    <div class="page-head">
-      <div>
-        <h1>拆解实验室</h1>
-        <p>
-          一台恩尼格玛由七层叠成。把外壳拿掉，从键盘到灯板逐层拆开，
-          每一层的接线、转动的环、缺口的位置都能单独看清楚。
-        </p>
-      </div>
-      <div class="row">
-        <button class="sm ghost" @click="exploded = !exploded">
-          {{ exploded ? '装配起来' : '拆开摊平' }}
-        </button>
-        <button class="sm ghost" :disabled="loading" @click="load">刷新</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-title">
-        整机分层 · 点一层拆开
-        <span class="hint">信号已经走过的层会变成铜色</span>
-      </div>
-      <ExplodedMachine
-        :layers="data.layers"
-        :active-id="activeId"
-        :trace-steps="trace.steps"
-        :exploded="exploded"
-        @select="(id) => { activeId = id; pickedShell = -1 }"
+  <div class="lab">
+    <div class="stage">
+      <iframe
+        ref="frame"
+        class="frame"
+        src="/enigma/index.html?embed=1"
+        title="3D 拆解实验室"
+        allow="fullscreen"
+        @load="onFrameLoad"
       />
+      <div v-if="!ready" class="loading">3D 场景载入中…</div>
     </div>
 
-    <div class="grid grid-side">
-      <div class="side">
-        <div class="card">
-          <div class="card-title">当前这台机器</div>
-          <div class="cfg mono">
-            <div><span>转子</span><b>{{ store.rotors.join('-') }}</b></div>
-            <div><span>窗口</span><b>{{ store.positions.join('') }}</b></div>
-            <div><span>环设置</span><b>{{ store.rings.join('') }}</b></div>
-            <div><span>反射器</span><b>{{ store.reflector }}</b></div>
-            <div>
-              <span>插线</span>
-              <b>{{ store.plugPairs.length ? store.plugPairs.join(' ') : '无' }}</b>
-            </div>
-          </div>
-          <p class="tip">这里的改动会同步到「可交互密码机」，两页看的是同一台机器。</p>
-        </div>
+    <aside class="panel">
+      <div class="tabs">
+        <button :class="{ on: tab === 'views' }" @click="tab = 'views'">视图</button>
+        <button :class="{ on: tab === 'rotor' }" @click="tab = 'rotor'">转子</button>
+        <button :class="{ on: tab === 'reflector' }" @click="tab = 'reflector'">反射器</button>
+        <button :class="{ on: tab === 'layers' }" @click="tab = 'layers'">分层</button>
+      </div>
 
+      <template v-if="tab === 'views'">
         <div class="card">
-          <div class="card-title">注入一个字母</div>
-          <div class="alpha-grid">
+          <div class="card-title">部件视图</div>
+          <div class="view-grid">
             <button
-              v-for="ch in ALPHA"
-              :key="ch"
-              class="alpha"
-              :class="{ on: traceLetter === ch }"
-              @click="pickLetter(ch)"
+              v-for="v in views"
+              :key="v.key"
+              class="view-btn"
+              :class="{ on: activeView === v.key }"
+              @click="goView(v.key)"
             >
-              {{ ch }}
+              {{ v.label }}
             </button>
           </div>
-          <div class="trace-out mono">
-            {{ traceLetter }} → <b>{{ trace.output }}</b>
-          </div>
-          <div class="note" style="margin-top: 10px; font-size: 12px">
-            这里演示的是「静止状态下」的线路，不会让转子转动，方便把机器摊开对照。
-          </div>
+          <p class="tip" style="margin-top: 10px">{{ activeNote }}</p>
         </div>
-      </div>
 
-      <div class="main">
         <div class="card">
-          <div class="card-title">
-            {{ activeLayer?.title || '内部结构' }}
-            <span class="hint">{{ activeLayer?.subtitle }}</span>
+          <div class="card-title">机壳开合</div>
+          <label class="field">
+            <span>机盖</span>
+            <select v-model="cover" @change="applyOpen">
+              <option value="glass">玻璃（看得见内部）</option>
+              <option value="metal">金属（真机样式）</option>
+              <option value="off">移除</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>箱盖</span>
+            <select v-model="lid" @change="applyOpen">
+              <option value="on">合上</option>
+              <option value="off">打开</option>
+            </select>
+          </label>
+          <p class="tip">拆解时先选「转子拆解」机位，再把机盖移除，能看到三层结构。</p>
+        </div>
+      </template>
+
+      <template v-else-if="tab === 'rotor'">
+        <div class="card">
+          <div class="card-title">转子解剖</div>
+          <div class="two">
+            <label class="field">
+              <span>转子</span>
+              <select v-model="rotorName" @change="loadAnatomy">
+                <option>I</option><option>II</option><option>III</option>
+                <option>IV</option><option>V</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>窗口</span>
+              <input v-model="rotorPos" maxlength="1" class="mono" style="text-align: center" @change="loadAnatomy" />
+            </label>
+            <label class="field">
+              <span>环</span>
+              <input v-model="rotorRing" maxlength="1" class="mono" style="text-align: center" @change="loadAnatomy" />
+            </label>
           </div>
 
-          <RotorAnatomy
-            v-if="activeRotor"
-            :anatomy="activeRotor"
-            :active-shell="activeShell"
-            @pick="pickedShell = $event"
-            @rotate-position="rotatePosition"
-            @rotate-ring="rotateRing"
-          />
+          <div v-if="anatomy" class="facts">
+            <div><span>有效偏移</span><b class="mono">{{ anatomy.shift }}</b></div>
+            <div><span>窗口字母对应的芯触点</span><b class="mono">{{ anatomy.window_core_letter }}</b></div>
+            <div><span>缺口字母</span><b class="mono">{{ anatomy.notch_letters.join(' / ') }}</b></div>
+            <div><span>当前是否在缺口</span><b class="mono">{{ anatomy.at_notch ? '是' : '否' }}</b></div>
+          </div>
+        </div>
 
-          <ReflectorWiring
-            v-else-if="activeLayer?.kind === 'reflector' && data.reflector"
-            :reflector="data.reflector"
-            :highlight="trace.steps.find((s) => s.layer === 'reflector')?.input || ''"
-          />
-
-          <div v-else-if="activeLayer?.kind === 'plugboard'" class="plug-wrap">
-            <svg viewBox="0 0 240 340" class="plug-svg">
-              <g>
-                <path
-                  v-for="(p, i) in plugPairs"
-                  :key="'pl' + i"
-                  :d="plugCurve(p, i)"
-                  class="plug-line"
-                  :class="{
-                    on:
-                      plugPass.includes(p.a) && plugPass.includes(p.b),
-                  }"
-                />
-              </g>
-              <g v-for="ch in ALPHA" :key="'pj' + ch">
-                <circle
-                  :cx="ch.charCodeAt(0) - 65 < 13 ? 26 : 214"
-                  :cy="18 + (ch.charCodeAt(0) - 65) * 12.4"
-                  r="3.2"
-                  class="jack"
-                  :class="{ on: plugPass.includes(ch) }"
-                />
-                <text
-                  :x="ch.charCodeAt(0) - 65 < 13 ? 14 : 226"
-                  :y="21 + (ch.charCodeAt(0) - 65) * 12.4"
-                  class="jack-lbl"
-                  :class="{ on: plugPass.includes(ch) }"
-                  :text-anchor="ch.charCodeAt(0) - 65 < 13 ? 'end' : 'start'"
-                >
-                  {{ ch }}
-                </text>
-              </g>
-            </svg>
-            <div class="plug-read mono">
-              <template v-if="plugPass.length">
-                {{ plugPass[0] }} ⇄ {{ plugPass[1] }}：这个字母在进入转子之前被换掉了
-              </template>
-              <template v-else>
-                当前字母没有插线，原样进入转子；左侧列是 A–M，右侧是 N–Z
-              </template>
+        <div v-if="anatomy" class="card">
+          <div class="card-title">三层结构</div>
+          <div v-for="l in anatomy.layers" :key="l.id" class="layer">
+            <div class="layer-head">
+              <b>{{ l.title }}</b>
+              <span class="mono dim">偏移 {{ l.offset }}</span>
             </div>
+            <p class="tip" style="margin: 2px 0 0">{{ l.subtitle }}</p>
           </div>
-
-          <div v-else class="static-note">
-            <div class="big">{{ activeLayer?.title }}</div>
-            <p>{{ layerNote }}</p>
-          </div>
-
-          <div v-if="layerNote" class="layer-note">{{ layerNote }}</div>
         </div>
 
-        <div v-if="trace.steps?.length" class="card">
-          <div class="card-title">
-            静态信号剖面
-            <span class="mono trace-head">{{ trace.input }} → {{ trace.output }}</span>
+        <div v-if="anatomy" class="card">
+          <div class="card-title">芯接线（26 组）</div>
+          <div class="pairs">
+            <span v-for="p in anatomy.core_wiring" :key="p.in" class="pair mono">{{ p.in }}→{{ p.out }}</span>
           </div>
-          <p class="trace-sub">
-            这是一张静止状态的剖面：只把此刻的线路走一遍，转子不步进。真实按键时右转子会先转一格，所以同一配置下密码机给的字母可能不同——差别正是那一格造成的。
+          <p class="tip" style="margin-top: 8px">
+            这张表永远不变；改变窗口位置或环设置，只是把它整体旋转了一个角度。
           </p>
-          <table class="data">
-            <thead>
-              <tr>
-                <th style="width: 40px">#</th>
-                <th style="width: 110px">层</th>
-                <th style="width: 90px">方向</th>
-                <th style="width: 90px">输入 → 输出</th>
-                <th>说明</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr
-                v-for="(s, i) in trace.steps"
-                :key="i"
-                :class="{ hot: s.layer === activeId }"
-              >
-                <td class="mono dim">{{ i + 1 }}</td>
-                <td>
-                  {{
-                    data.layers.find((l) => l.id === s.layer)?.title || s.layer
-                  }}
-                </td>
-                <td class="dim">{{ dirLabel(s.direction) }}</td>
-                <td class="mono">
-                  {{ s.input }} → <b class="out">{{ s.output }}</b>
-                </td>
-                <td class="dim">{{ s.note }}</td>
-              </tr>
-            </tbody>
-          </table>
         </div>
+      </template>
+
+      <template v-else-if="tab === 'reflector'">
+        <div class="card">
+          <div class="card-title">反射器配对</div>
+          <label class="field">
+            <span>型号</span>
+            <select v-model="reflector" @change="loadReflector">
+              <option>A</option><option>B</option><option>C</option>
+            </select>
+          </label>
+          <div class="pairs">
+            <span v-for="p in refPairs" :key="p.a" class="pair mono">{{ p.a }} ↔ {{ p.b }}</span>
+          </div>
+          <p class="tip" style="margin-top: 10px">
+            13 对固定短接，信号在这里折返。因此同一配置再输一遍就回到明文，
+            也保证任何字母都不会被加密成自身。
+          </p>
+        </div>
+      </template>
+
+      <div v-else class="card">
+        <div class="card-title">整机分层 · 信号经过的顺序</div>
+        <div v-for="l in layers" :key="l.id" class="layer">
+          <div class="layer-head">
+            <b>{{ l.index + 1 }}. {{ l.title }}</b>
+            <span v-if="l.slot" class="mono dim">{{ l.slot }}</span>
+          </div>
+          <p class="tip" style="margin: 2px 0 0">{{ l.subtitle }}</p>
+        </div>
+        <p class="tip" style="margin-top: 10px">
+          键盘 → 插线板 → 转子（右到左）→ 反射器 → 转子（左到右）→ 插线板 → 灯板。
+        </p>
       </div>
-    </div>
+    </aside>
   </div>
 </template>
 
 <style scoped>
-.page-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 18px;
+.lab {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 372px;
+  height: calc(100vh - 62px);
 }
 
-.hint {
-  margin-left: auto;
-  font-size: 11px;
+.stage {
+  position: relative;
+  background: #0b0d10;
+  overflow: hidden;
+}
+
+.frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
   color: var(--text-faint);
-  text-transform: none;
-  letter-spacing: 0;
+  font-size: 13px;
+  background: #0b0d10;
 }
 
-.side {
+.panel {
+  padding: 14px 14px 24px;
+  overflow-y: auto;
+  border-left: 1px solid var(--line);
+  background: var(--bg-soft);
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
 }
 
-.main {
+.tabs {
   display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.cfg {
-  display: flex;
-  flex-direction: column;
   gap: 6px;
+}
+
+.tabs button {
+  flex: 1;
+  padding: 7px 0;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text-dim);
   font-size: 12.5px;
+  cursor: pointer;
 }
 
-.cfg div {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  padding-bottom: 5px;
-  border-bottom: 1px dashed var(--line-soft);
-}
-
-.cfg span {
-  color: var(--text-faint);
-}
-
-.cfg b {
+.tabs button.on {
+  border-color: var(--brass);
+  background: rgba(210, 162, 76, 0.1);
   color: var(--amber);
   font-weight: 600;
 }
 
-.tip {
-  margin: 12px 0 0;
-  font-size: 11.5px;
-  color: var(--text-faint);
-  line-height: 1.6;
-}
-
-.alpha-grid {
+.view-grid {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 4px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
 }
 
-.alpha {
-  padding: 5px 0;
-  font-family: var(--mono);
-  font-size: 11.5px;
-  border-radius: 5px;
+.view-btn {
+  padding: 9px 0;
+  border-radius: 8px;
+  border: 1px solid var(--line-soft);
   background: #131a20;
+  color: var(--text-dim);
+  font-size: 12.5px;
+  cursor: pointer;
 }
 
-.alpha.on {
-  background: rgba(210, 162, 76, 0.18);
+.view-btn.on {
   border-color: var(--brass);
   color: var(--amber);
+  background: rgba(210, 162, 76, 0.08);
 }
 
-.trace-out {
-  margin-top: 10px;
-  text-align: center;
-  font-size: 14px;
-  color: var(--text-dim);
-  letter-spacing: 1px;
+.two {
+  display: grid;
+  grid-template-columns: 90px 1fr 1fr;
+  gap: 8px;
 }
 
-.trace-out b {
-  color: var(--amber);
-  font-size: 17px;
-}
-
-.static-note {
-  padding: 22px 8px;
-  text-align: center;
-}
-
-.static-note .big {
-  font-size: 20px;
-  color: var(--text);
-  margin-bottom: 8px;
-}
-
-.static-note p {
-  max-width: 460px;
-  margin: 0 auto;
-  font-size: 13px;
-}
-
-.layer-note {
-  margin-top: 14px;
-  padding: 11px 14px;
-  border-left: 3px solid var(--brass-soft);
-  background: rgba(210, 162, 76, 0.06);
-  border-radius: 0 7px 7px 0;
-  font-size: 12.5px;
-  color: var(--text-dim);
-  line-height: 1.7;
-}
-
-.plug-wrap {
+.facts {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 10px;
+  gap: 5px;
+  margin-top: 10px;
 }
 
-.plug-svg {
-  width: 100%;
-  max-width: 300px;
-}
-
-.plug-line {
-  fill: none;
-  stroke: var(--brass-soft);
-  stroke-width: 1.2;
-  opacity: 0.55;
-}
-
-.plug-line.on {
-  stroke: var(--amber);
-  stroke-width: 2.2;
-  opacity: 1;
-  filter: drop-shadow(0 0 4px rgba(255, 200, 97, 0.7));
-}
-
-.jack {
-  fill: #3a4753;
-}
-
-.jack.on {
-  fill: var(--amber);
-}
-
-.jack-lbl {
-  font-family: var(--mono);
-  font-size: 7.5px;
-  fill: var(--text-faint);
-}
-
-.jack-lbl.on {
-  fill: var(--amber);
-}
-
-.plug-read {
-  font-size: 11.5px;
-  color: var(--text-dim);
-  text-align: center;
-  padding: 7px 12px;
+.facts div {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 9px;
+  border-radius: 6px;
   background: #131a20;
-  border-radius: 7px;
-  border: 1px solid var(--line-soft);
-}
-
-.trace-head {
-  margin-left: auto;
-  color: var(--amber);
   font-size: 12px;
-  text-transform: none;
-  letter-spacing: 0;
+  color: var(--text-dim);
 }
 
-.trace-sub {
-  margin: -8px 0 12px;
+.facts b {
+  color: var(--amber);
+}
+
+.layer {
+  padding: 8px 10px;
+  border-radius: 7px;
+  background: #131a20;
+  margin-bottom: 6px;
+}
+
+.layer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 12.5px;
+  color: var(--text);
+}
+
+.pairs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.pair {
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #131a20;
+  border: 1px solid var(--line-soft);
   font-size: 11.5px;
-  line-height: 1.65;
-  color: var(--text-faint);
-}
-
-tr.hot td {
-  background: rgba(210, 162, 76, 0.07);
+  color: var(--blue);
 }
 
 .dim {
   color: var(--text-faint);
 }
 
-.out {
-  color: var(--amber);
+.tip {
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--text-faint);
+  line-height: 1.8;
+}
+
+@media (max-width: 1024px) {
+  .lab {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+  }
+
+  .stage {
+    height: 56vh;
+  }
+
+  .panel {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
 }
 </style>

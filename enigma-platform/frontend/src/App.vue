@@ -7,6 +7,17 @@ import api from './api'
 const store = useEnigmaStore()
 const route = useRoute()
 
+const nav = [
+  { to: '/', label: '3D 密码机' },
+  { to: '/simulator', label: '密码机' },
+  { to: '/m4', label: '四转子' },
+  { to: '/teardown', label: '拆解' },
+  { to: '/teaching', label: '实验' },
+  { to: '/analysis', label: '分析' },
+  { to: '/challenge', label: '挑战' },
+  { to: '/survey', label: '调查' },
+]
+
 const ready = ref(false)
 const failed = ref(false)
 
@@ -25,14 +36,25 @@ onMounted(async () => {
 
 <template>
   <div class="shell">
-    <header v-if="route.path !== '/'" class="topbar">
-      <div class="brand">
+    <header class="topbar">
+      <router-link class="brand" to="/">
         <span class="brand-mark">E</span>
         <div class="brand-text">
           <strong>恩尼格玛虚拟实验平台</strong>
           <span>Enigma Virtual Lab</span>
         </div>
-      </div>
+      </router-link>
+      <nav class="nav">
+        <router-link
+          v-for="item in nav"
+          :key="item.to"
+          :to="item.to"
+          class="nav-link"
+          :class="{ active: route.path === item.to }"
+        >
+          {{ item.label }}
+        </router-link>
+      </nav>
     </header>
 
     <main>
@@ -121,7 +143,13 @@ onMounted(async () => {
   display: flex;
   gap: 4px;
   margin-left: auto;
-  flex-shrink: 0;
+  flex-shrink: 1;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.nav::-webkit-scrollbar {
+  display: none;
 }
 
 .nav-link {
