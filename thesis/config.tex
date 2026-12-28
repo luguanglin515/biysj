@@ -1,0 +1,25 @@
+% 从此文件开始填写。把 \FillIn{...} 换为实际内容。
+\newcommand{\FillIn}[1]{【#1】}
+
+\newcommand{\UniversityName}{玉溪师范学院}
+\newcommand{\CollegeName}{工学院}
+\newcommand{\MajorName}{信息安全}
+\newcommand{\ThesisType}{本科毕业论文（设计）}
+\newcommand{\SchoolWordmarkFile}{figures/school-wordmark.png}
+\newcommand{\SchoolWordmarkWidth}{0.73\textwidth}
+\newcommand{\SchoolLogoFile}{figures/school-logo.png}
+
+\newcommand{\ThesisTitle}{面向网络安全教学的可交互恩尼格玛密码机仿真与密码分析平台设计与实现}
+% 封面题目较长时，可另填为「第一行\\第二行」；PDF 标题仍取 ThesisTitle。
+\newcommand{\ThesisCoverTitle}{面向网络安全教学的可交互恩尼格玛\\密码机仿真与密码分析平台设计与实现}
+\newcommand{\EnglishTitle}{Design and Implementation of an Interactive Enigma Simulation and Cryptanalysis Platform for Cybersecurity Education}
+\newcommand{\AuthorName}{陆光林}
+\newcommand{\StudentID}{2023010127}
+\newcommand{\SupervisorName}{刘西莹}
+\newcommand{\SupervisorTitle}{助教}
+\newcommand{\SubmitDate}{2026年12月}
+
+% 本机未安装 Fandol 字体时的等宽中文字体回退（与模板原意一致：等宽中文使用仿宋）
+\AtBeginDocument{%
+  \IfFontExistsTF{FangSong}{\setCJKmonofont{FangSong}}{}%
+}

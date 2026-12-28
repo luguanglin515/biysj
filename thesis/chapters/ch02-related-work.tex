@@ -1,0 +1,200 @@
+\chapter{恩尼格玛密码机与密码分析基础}
+
+第~1~章把教学需求归结为结构可见性与可分析性两个维度，而这两者的实现均以准确地描述密码机为前提。本章介绍恩尼格玛的机械结构与加密过程的数学描述，给出步进规则、密钥空间与密码分析的基本工具，为后续章节的设计与实现提供形式化基础。
+
+\section{从单表替换到多表替换}
+
+单表替换密码以一张固定的字母对照表完成加密。凯撒密码把每个字母平移固定的位数，其密钥只有 26 种；一般单表替换允许任意的字母置换，密钥数为 $26!$，规模虽然巨大，但每个明文字母始终被替换为同一个密文字母，字母频率的分布原封不动地保留在密文中。杨波在教材中以这一现象引出统计分析的思路\cite{yang2017}：只要密文足够长，频率最高的密文字母极可能对应明文中的 E。
+
+多表替换密码针对这一弱点作了改进：不同的明文字母位置使用不同的替换表，从而把频率分布"抹平"。维吉尼亚密码以关键词决定每一列的平移量，其周期等于关键词长度，一旦密文长度远超周期，重合指数即可暴露出周期，频率分析随之恢复有效\cite{friedman1922}。恩尼格玛的改进在于把"换表"的驱动力从周期性的密钥流改为机械转动：三只转子每次按键按固定规则前进，替换表随之改变，且在 $26^3=17576$ 次按键之内不会重复。这一设计使周期长达一万七千余次，远超一般电文的长度，因此单纯依靠频率分析的攻击难以奏效。
+
+从置换群的角度看，转子密码机可以视为一个随时间变化的置换序列。Kerckhoffs 提出的原则要求算法公开而密钥保密\cite{kerckhoffs1883}，恩尼格玛的接线表在当时虽属机密，其结构却在战后被完整公开，这使得以公开接线为前提的密码分析成为可能；Shannon 关于保密系统的论述进一步指出，密码分析者掌握的结构知识越多，等效密钥空间就越小\cite{shannon1949}。这两点构成本文设计教学平台的出发点：结构既已公开，则"结构如何产生安全性"与"结构如何被利用"应当同时呈现。
+
+\section{机械结构与信号路径}
+
+一台三转子恩尼格玛由键盘、插线板、三只可拆卸的转子、反射器与灯板构成。按键并不直接驱动打印机构，而是接通一条电路：电流自键盘出发，经插线板完成一次字母交换，自右向左依次穿过三只转子，在反射器处折返，再自左向右穿过同样三只转子（走反向接线），经插线板再次交换，最终点亮灯板上的一个字母。完整的路径如图~\ref{fig:signal-path} 所示。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/fig2-1-signal-path.png}
+  \caption{恩尼格玛的完整信号路径}
+  \label{fig:signal-path}
+\end{figure}
+
+路径中的每个模块都对应一种明确的映射。插线板把若干对字母两两交换，未插线的字母保持不变，因此它是一个不含固定点的对合置换；转子把输入字母按内部接线映射为另一字母，其效果随转子的转动位置而平移；反射器把每个字母连接到另一个字母，且连接是双向的，构成一个由 13 对字母组成的对合置换。反射器的存在使加密与解密共用同一套配置：把密文重新输入同一台处于同一初始状态的机器，即可还原明文。这一性质在教学中极具说服力，同时也带来一个结构性弱点——任何字母都不会被加密为自身，即所谓"无固定点"约束。
+
+插线板与反射器的接线在两代机器之间保持一致，转子则因型号而异。表~\ref{tab:rotor-wiring} 列出了 Enigma I 使用的五只转子及其接线与缺口字母，其中接线以 26 个字母表示：第 $i$ 个字符表示输入字母表中第 $i$ 个字母时，转子本体把它连到的字母。表~\ref{tab:reflector} 列出了三种标准反射器的配对关系。
+
+\begin{table}[htbp]
+  \centering
+  \caption{Enigma I 五只转子的接线与缺口}
+  \label{tab:rotor-wiring}
+  \zihao{5}
+  \begin{tabular}{llll}
+    \toprule
+    转子 & 接线（A--Z 对应的输出） & 缺口字母 & 备注 \\
+    \midrule
+    I & \texttt{EKMFLGDQVZNTOWYHXUSPAIBRCJ} & Q & 陆军标准配置 \\
+    II & \texttt{AJDKSIRUXBLHWTMCQGZNPYFVOE} & E & 陆军标准配置 \\
+    III & \texttt{BDFHJLCPRTXVZNYEIWGAKMUSQO} & V & 陆军标准配置 \\
+    IV & \texttt{ESOVPZJAYQUIRHXLNFTGKDCMWB} & J & 陆军标准配置 \\
+    V & \texttt{VZBRGITYUPSDNHLXAWMJQOFECK} & Z & 陆军标准配置 \\
+    Beta & \texttt{LEYJVCNIXWPBQMDRTAKZGFUHOS} & 无 & M4 希腊转子 \\
+    Gamma & \texttt{FSOKANUERHMBTIYCWLQPZXVGJD} & 无 & M4 希腊转子 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{标准反射器的 13 对配对}
+  \label{tab:reflector}
+  \zihao{5}
+  \begin{tabular}{lll}
+    \toprule
+    反射器 & 接线（A--Z 对应的输出） & 适用型号 \\
+    \midrule
+    A & \texttt{EJMZALYXVBWFCRQUONTSPIKHGD} & Enigma I / M3 \\
+    B & \texttt{YRUHQSLDPXNGOKMIEBFZCWVJAT} & Enigma I / M3 \\
+    C & \texttt{FVPJIAOYEDZXWGCTKUQSBNMHL} & Enigma I / M3 \\
+    B-Thin & \texttt{ENKQAUYWJICOPBLMDXZVFTHRGS} & M4 \\
+    C-Thin & \texttt{RDOBJNTKVEHMLFCWZAXGYIPSUQ} & M4 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+转子的物理构造分为三层，如图~\ref{fig:rotor-layers} 所示。最内层是接线芯，二十六根导线按接线表把输入触点连到输出触点，这一层相对轴固定；中间层是可转动的字母环，环的外缘刻着二十六个字母，即操作者从窗口看到的字母；最外层是缺口环，转子上有一个（后期海军型号为两个）凹口，用于在转到特定位置时拨动左侧转子。环设置（Ringstellung）的作用是把字母环相对接线芯转过一个角度，因此窗口显示的字母与接线芯的实际偏移之间相差一个环设置量。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\textwidth]{figures/fig2-2-rotor-layers.png}
+  \caption{转子的三层结构与环设置的作用}
+  \label{fig:rotor-layers}
+\end{figure}
+
+三层结构的区分直接决定了两处实现细节。其一，真正参与映射的是窗口位置与环设置之差，单独修改环设置而不修改窗口位置，等价于把接线芯整体转过若干格；其二，缺口刻在字母环上，因而缺口所对应的窗口字母不随环设置改变。第二点常被误写为"缺口是转子上的固定位置"，两种写法在默认环设置下结果相同，一旦修改环设置便会在带动时机上产生偏差，这一点将在第~4~章以对照数据说明。
+
+\section{加密过程的数学描述}
+
+设字母表为 $\mathbb{Z}_{26}$，其中的元素以 0 至 25 表示。三只转子自左向右记为 $R_1,R_2,R_3$，其接线分别对应置换 $\pi_1,\pi_2,\pi_3$，逆置换记为 $\pi_i^{-1}$；反射器对应置换 $\rho$；插线板对应置换 $\sigma$。对第 $i$ 只转子，记窗口位置为 $p_i$、环设置为 $r_i$，则参与映射的内部偏移为
+\begin{equation}
+  s_i = (p_i - r_i) \bmod 26 .
+\end{equation}
+
+信号自右向左穿过第 $i$ 只转子时，输入 $x$ 对应的输出为
+\begin{equation}
+  F_i(x) = \bigl(\pi_i[(x + s_i) \bmod 26] - s_i\bigr) \bmod 26 ,
+  \label{eq:forward}
+\end{equation}
+自左向右穿过时走逆映射
+\begin{equation}
+  B_i(x) = \bigl(\pi_i^{-1}[(x + s_i) \bmod 26] - s_i\bigr) \bmod 26 .
+  \label{eq:backward}
+\end{equation}
+
+式~\eqref{eq:forward} 与式~\eqref{eq:backward} 的含义是：先把输入字母换算到接线芯的坐标系（加上偏移），查表得到接线芯上的输出，再换算回窗口坐标系（减去偏移）。这一"先加偏移、查表、再减偏移"的写法把转子的转动与接线分开处理，既便于实现，也使环设置的作用一目了然。
+
+一次按键的完整加密可写为复合置换
+\begin{equation}
+  E = \sigma \circ B_1 \circ B_2 \circ B_3 \circ \rho \circ F_3 \circ F_2 \circ F_1 \circ \sigma ,
+  \label{eq:encrypt}
+\end{equation}
+其中复合自右向左依次施加。由于 $\sigma$ 与 $\rho$ 均为对合置换，且 $\rho$ 不含固定点，可以证明 $E$ 亦为对合置换：对任意字母 $x$ 有 $E(E(x)) = x$，且 $E(x) \neq x$。前者对应"同一配置可解密"的性质，后者即"无固定点"约束。这两条性质在本平台中均被实现为自动化测试的判据，用以约束引擎与界面的一致性。
+
+需要说明的是，式~\eqref{eq:encrypt} 描述的是单次按键的映射。连续加密一段文本时，每按键一次先执行步进，再按上式求值，因此同一明文字母在不同位置通常得到不同密文。正是这一"先步进、后加密"的次序使恩尼格玛成为一个时变系统，也使 17576 个起始位置各自对应一段互不相同的置换序列。
+
+\section{步进规则与双步进}
+
+转子的前进并非简单的逢 26 进位。真实规则以三转子为例可以表述为三条：
+
+\begin{enumerate}
+  \item 右转子每次按键必前进一格；
+  \item 若右转子当前正处于其缺口字母，则中转子在本次按键中前进一格；
+  \item 若中转子当前正处于其缺口字母，则中转子与左转子同时前进一格。
+\end{enumerate}
+
+第三条即所谓双步进。它的效果是：中转子在缺口位置时会被连续带动两次，一次由左转子"连带"，一次由自身的缺口触发。因此窗口序列并非 $26$ 进制的规整进位，而是出现诸如 \texttt{ADV} $\rightarrow$ \texttt{AEW} $\rightarrow$ \texttt{BFX} 这样中、左两只转子同时跳变的情形，如图~\ref{fig:double-step} 所示。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.86\textwidth]{figures/fig2-3-double-step.png}
+  \caption{双步进的窗口序列}
+  \label{fig:double-step}
+\end{figure}
+
+双步进对密钥空间的影响值得单独说明。由于中转子位于缺口与中转子已越过缺口一格这两种状态所导致的后续轨迹存在重合，$26^3$ 个起始位置并不完全互异，这使全空间搜索的首选命中率存在理论上限。第~4~章将把这一结论落到实现层面，并以枚举结果加以验证。
+
+四转子型号 M4 在左侧增加了一只希腊转子（Beta 或 Gamma）。希腊转子没有缺口，也不参与步进，其作用相当于在信号路径上多加一层固定置换。M4 的步进机构仍只作用于其余三只转子，因此双步进的规则与三转子机一致，只是链式关系整体右移一位。实现时若不区分这一点，把四只转子一律按"右带中、中带左"处理，就会得到与实物不符的步进节奏。
+
+\section{密钥空间}
+
+恩尼格玛的密钥由四项共同确定：转子的选择与排列、三只转子的起始窗口、三只转子的环设置，以及插线板的配对。以 Enigma I 为例，五只转子中选三只并排列有
+\begin{equation}
+  A_5^3 = 5 \times 4 \times 3 = 60
+\end{equation}
+种；起始窗口有 $26^3 = 17576$ 种；插线板使用 10 对连线时，其组合数为
+\begin{equation}
+  C_{\text{plug}} = \frac{26!}{(26 - 2n)! \, 2^n \, n!} \Big|_{n=10} \approx 1.51 \times 10^{14}.
+\end{equation}
+若把环设置一并计入，总量达 $2.79 \times 10^{24}$；但如前所述，环设置与窗口位置并不独立，对单只转子而言 $(p_i, r_i)$ 的 676 种组合只有 26 种可区分的加密行为，因此有效密钥空间为
+\begin{equation}
+  |\mathcal{K}| = 60 \times 26^3 \times 1.51 \times 10^{14} \approx 1.59 \times 10^{20}.
+  \label{eq:keyspace}
+\end{equation}
+
+式~\eqref{eq:keyspace} 给出的量级约为 $10^{20}$，远超手工计算的可能，也正是这一数量级构成了"结构复杂"的直观依据。但在教学场景中，密钥空间的构成比总量更有意义：把四项逐项加入，可以看到各因素对规模的贡献相差悬殊，如图~\ref{fig:keyspace} 与表~\ref{tab:keyspace} 所示。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.86\textwidth]{figures/fig2-4-keyspace.png}
+  \caption{密钥空间随配置项的累积增长}
+  \label{fig:keyspace}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Enigma I 密钥空间的逐项构成}
+  \label{tab:keyspace}
+  \begin{tabular}{llll}
+    \toprule
+    配置项 & 计数方式 & 规模 & 对数 \\
+    \midrule
+    仅起始窗口 & $26^3$ & $1.76 \times 10^{4}$ & 4.24 \\
+    加入转子排列 & $60 \times 26^3$ & $1.05 \times 10^{6}$ & 6.02 \\
+    加入 10 对插线 & $60 \times 26^3 \times 1.51 \times 10^{14}$ & $1.59 \times 10^{20}$ & 20.20 \\
+    再计入环设置（等价类未折算） & 上式 $\times 26^3$ & $2.79 \times 10^{24}$ & 24.45 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+表~\ref{tab:keyspace} 说明两点。插线板一项贡献了约 14 个数量级，是三转子机密钥空间的主要来源；而环设置在折算等价类之后不再贡献新的密钥，其教学意义在于改变缺口的触发时机，而非扩大搜索空间。这一区分对密码分析尤为重要：破解者若已知转子排列与环设置，则搜索空间退化为 $26^3$，正是可以实现全空间枚举的规模。
+
+\section{密码分析基础}
+
+密码分析的目标是在不知道密钥的条件下恢复明文或密钥。历史上针对恩尼格玛的攻击有两条主要路径，二者在本平台的破解模块中均有对应实现。
+
+第一条路径基于统计特征。重合指数（Index of Coincidence）定义为
+\begin{equation}
+  \mathrm{IC} = \frac{\sum_{i=A}^{Z} f_i (f_i - 1)}{N (N - 1)},
+\end{equation}
+其中 $f_i$ 为字母 $i$ 在长度为 $N$ 的文本中出现的次数\cite{friedman1922}。英文散文的 IC 约为 0.066，随机文本约为 0.038。恩尼格玛的密文由于多表替换而接近随机，因此 IC 不能直接用于解出密钥，但可以用于判断一段密文是否被正确解出：若某个候选密钥解出的文本 IC 明显高于 0.038，则该候选值得进一步考察。在缺少已知词时，这一指标是筛选候选的第一道筛子。
+
+第二条路径基于语言模型评分。给定候选密钥解出的文本 $t$，以 $n$ 元语言模型给出其对数似然
+\begin{equation}
+  S(t) = \sum_{j=n}^{|t|} \log P\bigl(t_j \mid t_{j-n+1}, \ldots, t_{j-1}\bigr),
+\end{equation}
+其中条件概率由语料统计得到\cite{manning1999,jurafsky2009}。评分越高的候选，其字母组合越接近真实语言。相较于频率统计，$n$ 元评分的判别力更强，但需要预先构建语言模型；本文所用的模型由约 535 万个英文字母的语料统计 1 至 4 元组频率得到，其规模与构建方式将在第~5~章说明。
+
+第三条路径基于已知明文，即所谓 Crib。若分析者推测密文中某处对应明文的某个词（例如德军电报中常见的 \texttt{WETTER}），则可利用"同一位置不得加密为自身"的约束逐位置排除。设密文为 $c_1 c_2 \cdots c_L$，已知词 $w_1 w_2 \cdots w_m$ 被假设位于偏移 $k$ 处，则对每个 $j$ 必须满足
+\begin{equation}
+  E_k(w_j) \neq c_{k+j},
+\end{equation}
+其中 $E_k$ 表示起始位置为 $k$ 时的加密置换。任一处相等即说明该偏移不可能，从而排除一批起始位置。
+
+在已知词的基础上，Bombe 进一步把插线板视为未知量。其做法是把已知词与对应密文之间的字母对应关系组织成一张"菜单"：每个字母是菜单中的一个结点，每一对"明文字母—密文字母"是一条边。沿菜单中的环路推进，可以迫使若干字母的插线板状态相互约束；若某一假设使环路回到起点时出现矛盾（例如要求某字母同时接到两个不同的字母），则该假设不成立\cite{welchman1982,hodges1983}。Bombe 的意义在于把搜索的对象由"全部密钥"缩小为"满足结构约束的少数候选"，从而在人力可及的范围内完成排除。
+
+上述三条路径构成一个递进的分析流程：先用 IC 与频率判断密文的性质，再用语言模型在候选空间中排序，最后用已知词与结构约束压缩候选。本文的破解模块即按这一顺序组织，并在每一步保留中间量，使"为什么排除"与"为什么保留"都可以被观察。历史上 Turing 与 Welchman 等人的工作还包含大量工程与流程上的权衡\cite{hodges1983,welchman1982}，本文不追求复现完整的 Bombe 装置，而是实现一个可在普通计算机上运行的教学简化版本，其目标在于展示约束传播的机制，而非追求最高的破译效率。
+
+\section{本章小结}
+
+本章从单表替换与多表替换的对比出发，说明了恩尼格玛以机械转动驱动换表的基本思想，给出了插线板、转子、反射器三层映射的形式化描述与完整加密的复合置换表达式，并推导了加密置换的对合性与无固定点性质。在此基础上，本章明确了步进的三条规则与双步进的成因，计算了 Enigma I 的有效密钥空间 $\approx 1.59 \times 10^{20}$，并区分了插线板与环设置对密钥空间的不同贡献。最后，本章梳理了重合指数、语言模型评分与已知词约束三条分析路径，为后续的引擎实现与破解模块设计提供了依据。

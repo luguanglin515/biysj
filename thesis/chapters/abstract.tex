@@ -1,0 +1,32 @@
+\chapter*{摘\quad 要}
+\addcontentsline{toc}{chapter}{摘要}
+\markboth{摘\quad 要}{}
+
+恩尼格玛密码机是密码学课程中承上启下的教学内容：它既承接单表替换与多表替换的基本概念，又为密钥空间、统计分析与已知明文攻击提供具体的分析对象。然而在实际教学中，转子剖面图为黑白印刷、二十六根接线密集重叠，常见模拟器只给出密文而不呈现中间过程，破解环节又多以调用脚本得到结果的形式出现，学生能够复述"结构复杂、最终被破译"的结论，却说不清复杂在何处、破译何以可能。本文把这一落差归纳为结构可见性与可分析性两个维度，并据此设计并实现了一个面向网络安全教学的可交互仿真与密码分析平台。
+
+平台采用前后端分离的三层结构，密码学算法集中在后端核心层，前端不承担任何密码学计算。仿真部分以单一引擎同时承担加解密与结构输出：按实物规则实现三层转子、环设置、缺口位置与双步进，在返回密文的同时逐段记录信号在插线板、转子与反射器上的输入与输出，形成可直接渲染的路径序列；针对缺口语义这一常见错误，把缺口位置与字母环绑定，并以环设置对照实验说明两种写法在默认参数下一致、在修改环设置后分歧；为控制交互延迟，另实现一套仅输出明文的加速引擎，并以同一组测试向量约束两套引擎结果一致。分析部分把破解拆分为侦察、假设、搜索与验证四个阶段，以重合指数判断密文性质，以 1 至 4 元语言模型的对数似然对候选评分并保留分差与命中词，以后台会话加分片轮询实现带进度的全空间搜索，并实现已知词剪枝与 Bombe 式的结构排除。在此基础上提供八组由简到繁的教学实验、实验记录与报告导出，以及带计时与评级的挑战模式。
+
+测试结果表明：引擎通过公开测试向量，转子 I、II、III 在窗口 \texttt{AAA}、环 \texttt{AAA}、反射器 B、无插线板时对 \texttt{AAAAA} 得到 \texttt{BDZGO}，与文献记录一致；互逆性与无固定点性质成立；拆解数据与引擎逐行一致；两套引擎在随机配置下输出逐字相同；后端七十项自动化用例全部通过，十七项功能需求均已实现。使用 12 个字母的已知词时，17576 个起始位置中有 17566 个被结构矛盾排除且真实密钥排在首位，而已知词缩短到 5 个字母时几乎不排除任何位置，说明已知词长度对压缩效果具有决定性影响。性能实验与教学效果调查的测量口径与表格结构已固定，数据待后续补充实验后填入。
+
+本文的工作说明：当可视化与分析共用同一份引擎输出时，"看到的"与"算出的"可以保持同一语义，结构知识也得以直接转化为分析假设。这一做法在开发阶段增加了接口设计的成本，但降低了功能扩展时的维护成本，可用于同类机械密码装置的教学平台建设。
+
+\textbf{关键词：}恩尼格玛；密码分析；交互式仿真；可视化教学；网络安全教学
+
+\clearpage
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+\markboth{Abstract}{}
+
+\begin{center}
+  {\bfseries \EnglishTitle}
+\end{center}
+
+The Enigma machine occupies a pivotal position in cryptography courses. It follows the basic concepts of monoalphabetic and polyalphabetic substitution, and at the same time provides a concrete object for studying key space, statistical analysis and known-plaintext attacks. In actual teaching, however, the rotor wiring diagram is printed in black and white with twenty-six overlapping wires, most simulators output only ciphertext without exposing intermediate states, and cryptanalysis exercises are often reduced to running a script. Students can therefore repeat the conclusion that the machine was structurally complex and was eventually broken, but cannot explain where the complexity lies or why breaking it was possible. This thesis frames the gap as two dimensions, structural visibility and analyzability, and designs an interactive simulation and cryptanalysis platform for cybersecurity education.
+
+The platform adopts a three-layer architecture with a separated front end and back end. All cryptographic computation is confined to the back-end core layer, and the front end performs no cryptography of its own. The simulation module uses a single engine to produce both ciphertext and structural output. It implements three-layer rotors, ring settings, notch positions and double stepping according to the physical rules, and records, for every keystroke, the input and output of each stage along the plugboard, the rotors and the reflector, so that the signal path can be rendered directly. To address the frequently mis-implemented semantics of the notch, the notch is bound to the alphabet ring, and a controlled experiment with different ring settings shows that the two interpretations agree under the default setting but diverge once the ring setting changes. A second, flattened engine that emits plaintext only is used for exhaustive search, and both engines are constrained by the same test vectors. The analysis module divides codebreaking into four stages: reconnaissance, hypothesis, search and verification. The index of coincidence characterises the ciphertext, an $n$-gram language model with $n$ from one to four scores candidates while retaining score gaps and matched words, a background session with chunked polling provides progress-aware exhaustive search, and crib-based pruning plus Bombe-style structural elimination reduce the candidate set.
+
+Test results show that the engine passes published test vectors: with rotors I, II, III at window \texttt{AAA}, ring \texttt{AAA}, reflector B and no plugboard, the plaintext \texttt{AAAAA} yields \texttt{BDZGO}, consistent with the literature. Reciprocity and the no-fixed-point property hold, the teardown data agree with the engine row by row, the two engines produce identical output under randomised configurations, and all seventy automated back-end cases pass. With a twelve-letter crib, 17566 of the 17576 starting positions are eliminated by structural contradictions and the true key ranks first, whereas a five-letter crib eliminates almost nothing, which demonstrates that crib length is decisive. The measurement protocol and table structure for the performance experiments and the teaching survey are fixed, and the data will be filled in after the supplementary experiments.
+
+The work shows that when visualisation and analysis share one engine output, what is seen and what is computed keep the same semantics, and structural knowledge can be turned directly into analytical hypotheses. The approach raises the cost of interface design during development but lowers the maintenance cost of later extensions, and it can be applied to teaching platforms for other mechanical cipher devices.
+
+\textbf{Keywords:} Enigma; cryptanalysis; interactive simulation; visualised teaching; cybersecurity education

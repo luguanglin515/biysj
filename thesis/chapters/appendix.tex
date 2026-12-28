@@ -1,0 +1,69 @@
+\chapter{附录}
+
+\section{平台运行与操作说明}
+
+平台采用前后端分离结构，运行步骤如下。
+
+\begin{enumerate}
+  \item 启动后端：进入 \texttt{backend} 目录，安装依赖后执行 \texttt{python -m uvicorn app.main:app --host 127.0.0.1 --port 8000}，服务启动后可通过 \texttt{http://127.0.0.1:8000/docs} 查看接口文档。
+  \item 启动前端：进入 \texttt{frontend} 目录，执行 \texttt{npm install} 与 \texttt{npm run dev}，浏览器访问 \texttt{http://localhost:5173}。
+  \item 首次运行时后端会自动检查语言模型文件，若不存在则按语料构建，构建过程约需数十秒。
+  \item 平台亦提供一键启动脚本，可依次完成后端启动、前端构建与浏览器打开。
+\end{enumerate}
+
+页面按功能划分为八个入口：三维密码机、密码机、四转子、拆解、实验、分析、挑战、调查。三维密码机与四转子以三维舞台为主体，右侧面板负责参数配置；拆解页提供七个机位与转子解剖、反射器配对、整机分层三组数据；实验页给出八组实验的目的、步骤与思考题；分析页为四阶段破解工作台；挑战页提供三关计时练习；调查页提供前后测与可用性问卷。
+
+\section{自动化测试用例清单}
+
+后端自动化测试共七十项，按文件组织如下。
+
+\begin{table}[htbp]
+  \centering
+  \caption{自动化测试用例分布}
+  \label{tab:test-files}
+  \zihao{5}
+  \begin{tabular}{llp{7.2cm}}
+    \toprule
+    测试文件 & 用例数 & 覆盖内容 \\
+    \midrule
+    \texttt{test\_machine.py} & 19 & 加解密、步进、双步进、环设置、反射器、插线板、多转子 \\
+    \texttt{test\_api.py} & 30 & 全部 REST 路径、参数校验、实验记录、挑战评级、问卷统计 \\
+    \texttt{test\_bombe.py} & 7 & 菜单构造、环路传播、插线板推导、候选排除 \\
+    \texttt{test\_teardown.py} & 7 & 转子解剖与静态剖面和引擎的一致性 \\
+    合计 & 70 & 全部通过 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{关键接口一览}
+
+平台的服务层按模块组织为九组接口，主要路径如表~\ref{tab:api} 所示。
+
+\begin{table}[htbp]
+  \centering
+  \caption{主要接口路径}
+  \label{tab:api}
+  \zihao{5}
+  \begin{tabular}{lll}
+    \toprule
+    分组 & 主要路径 & 说明 \\
+    \midrule
+    仿真 & \texttt{/api/enigma/encrypt} & 加解密与路径追踪 \\
+    仿真 & \texttt{/api/enigma/step} & 单步前进 \\
+    分析 & \texttt{/api/analysis/keyspace} & 密钥空间计算 \\
+    分析 & \texttt{/api/analysis/brute-force} & 同步全空间搜索 \\
+    分析 & \texttt{/api/analysis/bombe} & Bombe 简化版 \\
+    破解 & \texttt{/api/attack/start} & 创建后台搜索会话 \\
+    破解 & \texttt{/api/attack/status} & 轮询进度与当前最优 \\
+    拆解 & \texttt{/api/teardown/rotor} & 转子解剖数据 \\
+    教学 & \texttt{/api/teaching/caesar} & 凯撒演示 \\
+    教学 & \texttt{/api/teaching/reflector-compare} & 反射器开关对照 \\
+    挑战 & \texttt{/api/challenges} & 关卡与目标用时 \\
+    调查 & \texttt{/api/survey/stats} & 问卷统计 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{实验记录模板}
+
+教学实验记录以"参数—结果—结论"三段式保存，导出为 Markdown 报告时的字段顺序为：实验编号与标题、运行时间、参数快照（型号、转子、窗口、环设置、反射器、插线板、明文与密文）、运行结果（结构化数据或表格）、结论文字。这样一份报告既可作为实验过程的凭证，也可作为复现同一实验的输入。

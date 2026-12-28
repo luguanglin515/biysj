@@ -1,0 +1,3056 @@
+[
+  {
+    "entry": {
+      "key": "feng2001",
+      "type": "book",
+      "author": "冯登国",
+      "title": "计算机通信网络安全",
+      "venue": "",
+      "year": "2001"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "计算机通信网络安全问题",
+        "authors": [
+          "孙 磊"
+        ],
+        "venue": "电子通信与计算机科学",
+        "year": "2025",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "计算机网络信息通信的安全防范",
+        "authors": [
+          "杨 杨"
+        ],
+        "venue": "智能城市应用",
+        "year": "2024",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "计算机网络信息通信安全防范措施",
+        "authors": [
+          "邓勇"
+        ],
+        "venue": "电子通信与计算机科学",
+        "year": "2021",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "信息与计算机通信网络安全技术探究",
+        "authors": [
+          "施 旭"
+        ],
+        "venue": "工程技术创新与发展",
+        "year": "2024",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "计算机通信网络的安全与防护技术",
+        "authors": [
+          "张红磊"
+        ],
+        "venue": "电子通信与计算机科学",
+        "year": "2023",
+        "sim": 1.0
+      }
+    ],
+    "arxiv": null,
+    "flags": [
+      "FIRST_AUTHOR: bib='冯登国' vs ref='孙 磊'"
+    ]
+  },
+  {
+    "entry": {
+      "key": "yang2017",
+      "type": "book",
+      "author": "杨波",
+      "title": "现代密码学",
+      "venue": "",
+      "year": "2017"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "现代计算机密码学的发展现状及前景探究",
+        "authors": [
+          "英君 郑",
+          "福天 冯",
+          "超 方"
+        ],
+        "venue": "教学方法创新与实践",
+        "year": "2020",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "本科院校《现代密码学基础》教学改革新探索",
+        "authors": [
+          "邢玉清",
+          "Chao Yuan"
+        ],
+        "venue": "河南教育",
+        "year": "2015",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "适应于应用型本科的《现代密码学》课程建设探讨",
+        "authors": [
+          "刘丹丹",
+          "Wei Wang",
+          "张可为"
+        ],
+        "venue": "黑龙江科技信息",
+        "year": "2015",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "现代密码学在高校教务管理系统中的应用研究",
+        "authors": [
+          "张学峰"
+        ],
+        "venue": "信息记录材料",
+        "year": "2025",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "知本家＋资本家，数字梦想不遥远——记现代密码学专家、国瑞数码有限公司董事长杨义先教授",
+        "authors": [
+          "Li Rui xue"
+        ],
+        "venue": "Information Security and Communications Privacy",
+        "year": "2001",
+        "sim": 1.0
+      }
+    ],
+    "arxiv": null,
+    "flags": [
+      "FIRST_AUTHOR: bib='杨波' vs ref='英君 郑'"
+    ]
+  },
+  {
+    "entry": {
+      "key": "wang1999",
+      "type": "book",
+      "author": "王育民 and 刘建伟",
+      "title": "通信网的安全：理论与技术",
+      "venue": "",
+      "year": "1999"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "信息与计算机通信网络安全技术探究",
+        "authors": [
+          "梁荣欣"
+        ],
+        "venue": "电子通信与计算机科学",
+        "year": "2024",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "中国信息与通信网建设安全问题初探",
+        "authors": [
+          "立国 王",
+          "婧 龙"
+        ],
+        "venue": "电力工程技术创新",
+        "year": "2019",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "通信工程与现代通信技术管理",
+        "authors": [
+          "周劲超"
+        ],
+        "venue": "Gong cheng ji shu yu zhi liang guan li",
+        "year": "2025",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "物联网技术探索与信息安全",
+        "authors": [
+          "建德 金",
+          "世明 陈",
+          "利松 王"
+        ],
+        "venue": "",
+        "year": "2026",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "网络信息传播安全与管理研究",
+        "authors": [
+          "喆 陈"
+        ],
+        "venue": "工程技术创新与发展",
+        "year": "2026",
+        "sim": 1.0
+      }
+    ],
+    "arxiv": null,
+    "flags": [
+      "FIRST_AUTHOR: bib='王育民' vs ref='梁荣欣'"
+    ]
+  },
+  {
+    "entry": {
+      "key": "gb7714",
+      "type": "book",
+      "author": "国家质量监督检验检疫总局 and 中国国家标准化管理委员会",
+      "title": "信息与文献~参考文献著录规则: {GB/T} 7714—2015",
+      "venue": "",
+      "year": "2015"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "GB/T 7714-2015《信息与文献 参考文献著录规则》标准解析",
+        "authors": [
+          "曹敏"
+        ],
+        "venue": "科技与出版",
+        "year": "2015",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "GB/T 7714-2015《信息与文献参考文献著录规则》主要文献类型的著录格式",
+        "authors": [
+          "李在蓉"
+        ],
+        "venue": "Oil & Gas Storage and Transportation",
+        "year": "2015",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "《信息与文献 参考文献著录规则》（GB/T 7714—2015）部分条款解读",
+        "authors": [
+          "陈海燕"
+        ],
+        "venue": "中国科技期刊研究",
+        "year": "2016",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "应正确著录学位论文等3类参考文献 ——匡正《参考文献著录规则发展的历史脉络及新国标研究》中的谬误",
+        "authors": [
+          "杨兰芝",
+          "刘永芳"
+        ],
+        "venue": "Bianji xuebao",
+        "year": "2017",
+        "sim": 0.0
+      },
+      {
+        "source": "openalex",
+        "title": "参考文献国家标准 GB/T 7714-2015的修订特色与细则商榷",
+        "authors": [
+          "蒋登科 韩云波",
+          "蒋登科"
+        ],
+        "venue": "西南大学学报：社会科学版",
+        "year": "2015",
+        "sim": 1.0
+      }
+    ],
+    "arxiv": null,
+    "flags": [
+      "FIRST_AUTHOR: bib='国家质量监督检验检疫总局' vs ref='曹敏'"
+    ]
+  },
+  {
+    "entry": {
+      "key": "thimbleby2003",
+      "type": "article",
+      "author": "Thimbleby, Harold",
+      "title": "The reduced {Enigma}",
+      "venue": "Computers \\& Security",
+      "year": "2003"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "The reduced Enigma",
+        "authors": [
+          "Harold Thimbleby"
+        ],
+        "venue": "Computers & Security",
+        "year": "2003",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "Hot suicidal ideation is associated with reduced ENIGMA-defined subcortical volumes in major depressive disorder",
+        "authors": [
+          "Armand Chatard",
+          "Tom Le Tutour",
+          "Nicolas Langbour",
+          "Némat Jaafari",
+          "Damien Doolub",
+          "Pierre-Marie Leblanc",
+          "Marc Besnier",
+          "Alexia Delbreil",
+          "Ghina Harika‐Germaneau"
+        ],
+        "venue": "Journal of Affective Disorders",
+        "year": "2026",
+        "sim": 0.26153846153846155
+      },
+      {
+        "source": "openalex",
+        "title": "Chronic Hepatitis: Reducing an Iatrogenic Enigma to a Workable Puzzle",
+        "authors": [
+          "Harold O. Conn"
+        ],
+        "venue": "Gastroenterology",
+        "year": "1976",
+        "sim": 0.37209302325581395
+      },
+      {
+        "source": "openalex",
+        "title": "Reduced semen quality caused by chronic abacterial prostatitis: an enigma or reality?",
+        "authors": [
+          "Zvi Leib",
+          "Benjamin Bartoov",
+          "Fina Eltes",
+          "Ciro Servadio"
+        ],
+        "venue": "Fertility and Sterility",
+        "year": "1994",
+        "sim": 0.27722772277227725
+      },
+      {
+        "source": "openalex",
+        "title": "Enigma: architectural and operating system support for reducing the impact of address translation",
+        "authors": [
+          "Lixin Zhang",
+          "Evan W. Speight",
+          "Ram Rajamony",
+          "Lin Jiang"
+        ],
+        "venue": "International Conference on Supercomputing",
+        "year": "2010",
+        "sim": 0.22807017543859648
+      }
+    ],
+    "arxiv": null,
+    "flags": []
+  },
+  {
+    "entry": {
+      "key": "prasad2020",
+      "type": "article",
+      "author": "Prasad, K. and Kumari, M.",
+      "title": "A review on mathematical strength and analysis of {Enigma}",
+      "venue": "arXiv preprint arXiv:2004.09982",
+      "year": "2020"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "A review on mathematical strength and analysis of Enigma",
+        "authors": [
+          "Kalika Prasad",
+          "Munesh Kumari"
+        ],
+        "venue": "arXiv",
+        "year": "2020",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "Enigma Machine Structure and The Mathematical Principle of The Introduction and Self-experiment",
+        "authors": [
+          "Han Wang"
+        ],
+        "venue": "Theoretical and Natural Science",
+        "year": "2023",
+        "sim": 0.423841059602649
+      },
+      {
+        "source": "openalex",
+        "title": "Split states, entropy enigmas, holes and halos",
+        "authors": [
+          "Frederik Denef",
+          "Gregory W. Moore"
+        ],
+        "venue": "Journal of High Energy Physics",
+        "year": "2011",
+        "sim": 0.32
+      },
+      {
+        "source": "openalex",
+        "title": "The pion: an enigma within the Standard Model",
+        "authors": [
+          "Tanja Horn",
+          "Craig D Roberts"
+        ],
+        "venue": "Journal of Physics G: Nuclear and Particle Physics",
+        "year": "2016",
+        "sim": 0.28
+      },
+      {
+        "source": "openalex",
+        "title": "Mega‐analysis methods in ENIGMA: The experience of the generalized anxiety disorder working group",
+        "authors": [
+          "André Zugman",
+          "Anita Harrewijn",
+          "Elise M. Cardinale",
+          "Hannah Zwiebel",
+          "Gabrielle F. Freitag",
+          "Katy E. Werwath",
+          "Janna Marie Bas‐Hoogendam",
+          "Nynke A. Groenewold",
+          "Moji Aghajani",
+          "Kevin Hilbert",
+          "Narcís Cardoner",
+          "Daniel Porta Casteràs",
+          "Savannah N. Gosnell",
+          "Ramiro Salas",
+          "Karina S. Blair",
+          "James Blair",
+          "Mira Z. Hammoud",
+          "Mohammed R. Milad",
+          "Katie L. Burkhouse",
+          "K. Luan Phan",
+          "Heidi K. Schroeder",
+          "Jeffrey Robert Strawn",
+          "Katja Beesdo‐Baum",
+          "Sophia I. Thomopoulos",
+          "Hans Jörgen Grabe",
+          "Sandra Van der Auwera",
+          "Katharina Wittfeld",
+          "Jared A. Nielsen",
+          "Randy L. Buckner",
+          "Jordan W. Smoller",
+          "Benson Mwangi",
+          "Jair C. Soares",
+          "Mon‐Ju Wu",
+          "Giovana B. Zunta‐Soares",
+          "Andrea Parolin Jackowski",
+          "Pedro Mário Pan",
+          "Giovanni Abrahão Salum",
+          "Michal Assaf",
+          "Gretchen J. Diefenbach",
+          "Paolo Brambilla",
+          "Eleonora Maggioni",
+          "David Bernd Hofmann",
+          "Thomas Straube",
+          "Carmen Andreescu",
+          "Rachel Berta",
+          "Erica L. Tamburo",
+          "Rebecca B. Price",
+          "Gisele Gus Manfro",
+          "Hugo D. Critchley",
+          "Elena Makovac",
+          "Matteo Mancini",
+          "Frances Meeten",
+          "Cristina Ottaviani",
+          "Federica Agosta",
+          "Elisa Canu",
+          "Camilla Cividini",
+          "Massimo Filippi",
+          "Milutin V. Kostic",
+          "Ana Munjiza",
+          "Courtney A. Filippi",
+          "Ellen Leibenluft",
+          "Bianca A. V. Alberton",
+          "Nicholas L. Balderston",
+          "Monique Ernst",
+          "Christian Grillon",
+          "Lilianne Rivka Mujica-Parodi",
+          "Helena van Nieuwenhuizen",
+          "Gregory A. Fonzo",
+          "Martin P. Paulus",
+          "Murray B. Stein",
+          "Raquel E. Gur",
+          "Ruben C. Gur",
+          "Antonia N. Kaczkurkin",
+          "Bart Larsen",
+          "Theodore Daniel Satterthwaite",
+          "Jennifer Harper",
+          "Michael J. Myers",
+          "Michael T. Perino",
+          "Qiongru Yu",
+          "Chad M. Sylvester",
+          "Dick J. Veltman",
+          "Ulrike Lueken",
+          "Nic J.A. van der Wee",
+          "Dan Joseph Stein",
+          "Neda Jahanshad",
+          "Paul M. Thompson",
+          "Daniel S. Pine",
+          "Anderson M. Winkler"
+        ],
+        "venue": "Human Brain Mapping",
+        "year": "2020",
+        "sim": 0.25
+      }
+    ],
+    "arxiv": null,
+    "flags": [
+      "ARXIV_ERR: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1020)>"
+    ]
+  },
+  {
+    "entry": {
+      "key": "stallings2020",
+      "type": "book",
+      "author": "Stallings, William",
+      "title": "Cryptography and Network Security: Principles and Practice",
+      "venue": "",
+      "year": "2020"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "Cryptography and Network Security: Principles and Practice",
+        "authors": [
+          "William Stallings"
+        ],
+        "venue": "",
+        "year": "1998",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "Cryptography and network security : principles and practices",
+        "authors": [
+          "William Stallings"
+        ],
+        "venue": "",
+        "year": "2006",
+        "sim": 0.991304347826087
+      },
+      {
+        "source": "openalex",
+        "title": "Cryptography and Network Security - Principles and Practice",
+        "authors": [
+          "Tang Ming . Wei Lian. Si Tuo Lin"
+        ],
+        "venue": "",
+        "year": "2015",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "Review of Cryptography and Network Security: Principles and Practice, Fifth Edition",
+        "authors": [
+          "Chris Christensen"
+        ],
+        "venue": "Cryptologia",
+        "year": "2010",
+        "sim": 0.8260869565217391
+      },
+      {
+        "source": "openalex",
+        "title": "Book Review: Stallings, W. Cryptography and Network Security: Principles and Practice",
+        "authors": [
+          "Nicolas Sklavos"
+        ],
+        "venue": "Information Security Journal: A Global Perspective",
+        "year": "2014",
+        "sim": 0.8260869565217391
+      }
+    ],
+    "arxiv": null,
+    "flags": []
+  },
+  {
+    "entry": {
+      "key": "garcia2021",
+      "type": "article",
+      "author": "Garc{\\'\\i}a-Mart{\\'\\i}nez, M. and Cruz-Ram{\\'\\i}rez, S. R. and Olais-Govea, J. M.",
+      "title": "Encryption activity to improve higher-order thinking in engineering students",
+      "venue": "International Journal on Interactive Design and Manufacturing",
+      "year": "2021"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "Encryption activity to improve higher-order thinking in engineering students",
+        "authors": [
+          "Moisés García-Martínez",
+          "Sergio Rolando Cruz-Ramírez",
+          "José Manuel Olais-Govea"
+        ],
+        "venue": "International Journal on Interactive Design and Manufacturing (IJIDeM)",
+        "year": "2021",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "Assessment of Higher Order Thinking Skills in Virtual Learning Environments",
+        "authors": [
+          "Nuket Savaskan Nowlan"
+        ],
+        "venue": "Carleton University's Institutional Repository (MacOdrum Library, Carleton University)",
+        "year": "2022",
+        "sim": 0.5298013245033113
+      },
+      {
+        "source": "openalex",
+        "title": "Development of LKPD Based on Higher Order Thinking Skills using Canva in Combination Material",
+        "authors": [
+          "Rahma Siska Utari",
+          "Ratu Ilma Indra Putri",
+          "Novita Sari",
+          "Encang S. Farindi",
+          "Hapsari Maharani",
+          "Naila Aqila Nur Dzakira",
+          "Nathanael Putera Rasjid Ginting"
+        ],
+        "venue": "Jurnal Inovasi Matematika",
+        "year": "2024",
+        "sim": 0.4260355029585799
+      },
+      {
+        "source": "openalex",
+        "title": "When is a Tree Really a Truck? Exploring Mental Models of Encryption.",
+        "authors": [
+          "Justin Wu",
+          "Daniel Zappala"
+        ],
+        "venue": "Symposium On Usable Privacy and Security",
+        "year": "2018",
+        "sim": 0.13986013986013987
+      },
+      {
+        "source": "openalex",
+        "title": "Assessing Cybersecurity Problem-Solving Skills and Creativity of Engineering Students Through Model-Eliciting Activities Using an Analytic Rubric",
+        "authors": [
+          "Young Rae Kim",
+          "Jeong Yoon Yang",
+          "Young Ae Lee",
+          "Brandon Earwood"
+        ],
+        "venue": "IEEE Access",
+        "year": "2024",
+        "sim": 0.3076923076923077
+      }
+    ],
+    "arxiv": null,
+    "flags": [
+      "FIRST_AUTHOR: bib='Garc{\\'\\i}a-Mart{\\'\\i}nez, M.' vs ref='Moisés García-Martínez'"
+    ]
+  },
+  {
+    "entry": {
+      "key": "shannon1949",
+      "type": "article",
+      "author": "Shannon, Claude E.",
+      "title": "Communication Theory of Secrecy Systems",
+      "venue": "Bell System Technical Journal",
+      "year": "1949"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "Communication Theory of Secrecy Systems",
+        "authors": [
+          "Claude E. Shannon"
+        ],
+        "venue": "Bell System Technical Journal",
+        "year": "1949",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "Communication theory of secrecy systems. 1945.",
+        "authors": [
+          "Claude E. Shannon"
+        ],
+        "venue": "PubMed",
+        "year": "1998",
+        "sim": 0.9397590361445783
+      },
+      {
+        "source": "openalex",
+        "title": "Review of Communication Theory of Selected Secrecy Systems",
+        "authors": [
+          "Gerhard G. Kramer"
+        ],
+        "venue": "mediaTUM (Technical University of Munich)",
+        "year": "2018",
+        "sim": 0.8041237113402062
+      },
+      {
+        "source": "openalex",
+        "title": "Communication Theory of Secrecy Systems - The material in this paper appeared originally in a confidential report \"A Mathematical Theory of Cryptography\" dated Sept. 1, 1945, which has now been declassified.",
+        "authors": [
+          "Claude E. Shannon"
+        ],
+        "venue": "Institute of Electrical and Electronics Engineers eBooks",
+        "year": "2009",
+        "sim": 0.3277310924369748
+      },
+      {
+        "source": "openalex",
+        "title": "On perfect secrecy of cryptosystem",
+        "authors": [
+          "Wei Shi"
+        ],
+        "venue": "Journal of China Institute of Communications",
+        "year": "2001",
+        "sim": 0.5205479452054794
+      }
+    ],
+    "arxiv": null,
+    "flags": []
+  },
+  {
+    "entry": {
+      "key": "rejewski1980",
+      "type": "article",
+      "author": "Rejewski, Marian",
+      "title": "An Application of the Theory of Permutations in Breaking the {Enigma} Cipher",
+      "venue": "Applicationes Mathematicae",
+      "year": "1980"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "An application of the theory of permutations in breaking the Enigma cipher",
+        "authors": [
+          "Marian Rejewski"
+        ],
+        "venue": "Applicationes Mathematicae",
+        "year": "1980",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "The Cryptanalysis of the Enigma Cipher. The Plugboard and the Cryptologic Bomb",
+        "authors": [
+          "Borowska Anna",
+          "Elżbieta Rzeszutko"
+        ],
+        "venue": "Computer Science",
+        "year": "2014",
+        "sim": 0.3576158940397351
+      },
+      {
+        "source": "openalex",
+        "title": "Multidimensional Hill Cipher Substitution–Permutation Network",
+        "authors": [
+          "Porter E. Coggins"
+        ],
+        "venue": "Journal of Cybersecurity and Privacy",
+        "year": "2026",
+        "sim": 0.35555555555555557
+      },
+      {
+        "source": "openalex",
+        "title": "Facts and Myths of Enigma: Breaking Stereotypes",
+        "authors": [
+          "Kris Gaj",
+          "Arkadiusz Orłowski"
+        ],
+        "venue": "Lecture Notes in Computer Science",
+        "year": "2003",
+        "sim": 0.4
+      },
+      {
+        "source": "openalex",
+        "title": "Cipher Plague: Decoding the Enigma of Viral Code and Cyber Threats",
+        "authors": [
+          "Syed Talal Musharraf",
+          "Muhammad Zubair Khan",
+          "Salman Asghar",
+          "Muhammad Zulkifl Hasan",
+          "Muhammad Zunnurain Hussain",
+          "Muhammad Atif Yaqub"
+        ],
+        "venue": "Dialogue Social Science Review (DSSR)",
+        "year": "2025",
+        "sim": 0.37410071942446044
+      }
+    ],
+    "arxiv": null,
+    "flags": []
+  },
+  {
+    "entry": {
+      "key": "hodges1983",
+      "type": "book",
+      "author": "Hodges, Andrew",
+      "title": "Alan Turing: The Enigma",
+      "venue": "",
+      "year": "1983"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "Alan Turing: The Enigma The Centenary Edition",
+        "authors": [
+          "Andrew Hodges"
+        ],
+        "venue": "Princeton University Press eBooks",
+        "year": "2012",
+        "sim": 0.6666666666666666
+      },
+      {
+        "source": "openalex",
+        "title": "Alan Turing : the enigma of intelligence",
+        "authors": [
+          "Andrew Hodges"
+        ],
+        "venue": "Unwin Paperbacks eBooks",
+        "year": "1985",
+        "sim": 0.7333333333333333
+      },
+      {
+        "source": "openalex",
+        "title": "Alan Turing: The Enigma",
+        "authors": [
+          "David Sayre"
+        ],
+        "venue": "Physics Today",
+        "year": "1984",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "Alan Turing: The Enigma",
+        "authors": [
+          "Andrew Hodges"
+        ],
+        "venue": "zbMATH Open",
+        "year": "1983",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "ALAN TURING: THE ENIGMA",
+        "authors": [
+          "P. F. G. Twinn"
+        ],
+        "venue": "Bulletin of the London Mathematical Society",
+        "year": "1985",
+        "sim": 1.0
+      }
+    ],
+    "arxiv": null,
+    "flags": [
+      "FIRST_AUTHOR: bib='Hodges, Andrew' vs ref='David Sayre'"
+    ]
+  },
+  {
+    "entry": {
+      "key": "welchman1982",
+      "type": "book",
+      "author": "Welchman, Gordon",
+      "title": "The {Hut Six} Story: Breaking the {Enigma} Codes",
+      "venue": "",
+      "year": "1982"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "The Hut Six Story -- Breaking the Enigma Codes.",
+        "authors": [
+          "George M. Watson",
+          "Gordon Welchman"
+        ],
+        "venue": "Military Affairs",
+        "year": "1984",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "The hut six story: Breaking the Enigma codes",
+        "authors": [
+          "HJ H"
+        ],
+        "venue": "Computers & Security",
+        "year": "1983",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "The Hut Six Story: Breaking the Enigma Codes",
+        "authors": [
+          "Ronald Lewin"
+        ],
+        "venue": "International Affairs",
+        "year": "1983",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "THE HUT SIX STORY BREAKING The Enigma Codes",
+        "authors": [
+          "P. F. G. Twinn"
+        ],
+        "venue": "Bulletin of the London Mathematical Society",
+        "year": "1985",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "Book reviews - The Hut Six story, breaking the enigma codes",
+        "authors": [
+          "Robert A. Scholtz"
+        ],
+        "venue": "IEEE Communications Magazine",
+        "year": "1984",
+        "sim": 0.8686868686868687
+      }
+    ],
+    "arxiv": null,
+    "flags": [
+      "FIRST_AUTHOR: bib='Welchman, Gordon' vs ref='George M. Watson'"
+    ]
+  },
+  {
+    "entry": {
+      "key": "gillogly1995",
+      "type": "article",
+      "author": "Gillogly, James J.",
+      "title": "Ciphertext-only cryptanalysis of {Enigma}",
+      "venue": "Cryptologia",
+      "year": "1995"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "CIPHERTEXT-ONLY CRYPTANALYSIS OF ENIGMA",
+        "authors": [
+          "James J. Gillogly"
+        ],
+        "venue": "Cryptologia",
+        "year": "1995",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "APPLYING STATISTICAL LANGUAGE RECOGNITION TECHNIQUES IN THE CIPHERTEXT-ONLY CRYPTANALYSIS OF ENIGMA",
+        "authors": [
+          "Heidi Williams"
+        ],
+        "venue": "Cryptologia",
+        "year": "2000",
+        "sim": 0.5652173913043478
+      },
+      {
+        "source": "openalex",
+        "title": "Modern breaking of Enigma ciphertexts",
+        "authors": [
+          "Olaf Ostwald",
+          "Frode Weierud"
+        ],
+        "venue": "Cryptologia",
+        "year": "2017",
+        "sim": 0.2894736842105263
+      },
+      {
+        "source": "openalex",
+        "title": "Exploring the Limits of AI Cryptanalysis with Semantic Discrimination Evaluation: From Enigma to RSA",
+        "authors": [
+          "Kazuya Yusa",
+          "Akihito Nakamura"
+        ],
+        "venue": "International Conference on Control, Decision and Information Technologies (CoDIT)",
+        "year": "2026",
+        "sim": 0.43478260869565216
+      },
+      {
+        "source": "openalex",
+        "title": "The Emergence of Cipher Machines",
+        "authors": [
+          "Alan G. Konheim"
+        ],
+        "venue": "Wiley eBooks",
+        "year": "2006",
+        "sim": 0.2535211267605634
+      }
+    ],
+    "arxiv": null,
+    "flags": []
+  },
+  {
+    "entry": {
+      "key": "bauer2007",
+      "type": "book",
+      "author": "Bauer, Friedrich L.",
+      "title": "Decrypted Secrets: Methods and Maxims of Cryptology",
+      "venue": "",
+      "year": "2007"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "Decrypted Secrets : Methods and Maxims of Cryptology",
+        "authors": [
+          "Friedrich Ludwig Bauer"
+        ],
+        "venue": "",
+        "year": "1997",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "Decrypted secrets methods and maxims of cryptology ; with 29 tables",
+        "authors": [
+          "Friedrich Ludwig Bauer"
+        ],
+        "venue": "",
+        "year": "2007",
+        "sim": 0.8695652173913043
+      },
+      {
+        "source": "openalex",
+        "title": "Review of Decrypted Secrets: Methods and Maxims of Cryptology, Fourth Edition by F. L. Bauer",
+        "authors": [
+          "Chris Christensen"
+        ],
+        "venue": "Cryptologia",
+        "year": "2007",
+        "sim": 0.7246376811594203
+      },
+      {
+        "source": "openalex",
+        "title": "Sapienza: Forscher managen Management für Naturwissenschaftler und Ingenieure/Ehrlich: Why Toast Lands Jelly‐Side Down/Kuypers: Physik für Ingenieure Band 1: Mechanik und Thermodynamik/Kuypers, Hummel, Kempf u. Wild: Band 2: Elektrizität und Magnetismus, Wellen, Atom‐und Kernphysik/Bauer: Decrypted Secrets: Methods and Maximes of Cryptology/Reitmann: Reguläre und chaotische Dynamik/Nakamura u. Fasol: The Blue Laser Diode/Leader u. Predazzi: An Introduction to gauge theories and modern particle physics, Vol. 1 + 2/Ellis, Stirling u. Webber: QCD and Collider Physics/Origin 5.0",
+        "authors": [
+          "Dieter Röß",
+          "Wolfgang Bürger",
+          "K. Heift",
+          "Rudolf Kippenhahn",
+          "Günter Radons",
+          "H. Riechert",
+          "Karl Ulrich Goecke",
+          "Johann H. Kühn",
+          "Christian Uebing"
+        ],
+        "venue": "Physikalische Blätter",
+        "year": "1998",
+        "sim": 0.11551155115511551
+      },
+      {
+        "source": "openalex",
+        "title": "Some Notes on a Formal Algebraic Structure of Cryptology",
+        "authors": [
+          "Vicente Jara Vera",
+          "Carmen Sánchez Ávila"
+        ],
+        "venue": "Mathematics",
+        "year": "2021",
+        "sim": 0.41509433962264153
+      }
+    ],
+    "arxiv": null,
+    "flags": []
+  },
+  {
+    "entry": {
+      "key": "singh1999",
+      "type": "book",
+      "author": "Singh, Simon",
+      "title": "The Code Book: The Science of Secrecy from Ancient {Egypt} to Quantum Cryptography",
+      "venue": "",
+      "year": "1999"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "The Code Book: The Science of Secrecy from Ancient Egypt to Quantum Cryptography",
+        "authors": [
+          "S.L. Singh"
+        ],
+        "venue": "",
+        "year": "2009",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "The code book: the science of secrecy from ancient egypt to quantum cryptography [Book Review]",
+        "authors": [
+          "Virginia Franke Kleist"
+        ],
+        "venue": "IEEE Annals of the History of Computing",
+        "year": "2002",
+        "sim": 0.9294117647058824
+      },
+      {
+        "source": "openalex",
+        "title": "Book Review: The Code Book: The Science of Secrecy from Ancient Egypt to Quantum Cryptography",
+        "authors": [],
+        "venue": "Queue",
+        "year": "2003",
+        "sim": 0.9294117647058824
+      },
+      {
+        "source": "openalex",
+        "title": "この本! おすすめします 電脳読書の勧め[「The code book : The science of secrecy from ancient Egypt to quantum cryptography」(Kindle edition) Simon Singh著,「The information : A history, a theory, a flood」(Kindle edition) James Gleick著,「Surfaces and essences : Analogy as the fuel and fire of thinking」(Kindle edition) Douglas Hofstadter, Emmanuel Sander著]",
+        "authors": [
+          "小林 龍生"
+        ],
+        "venue": "Journal of Information Processing and Management",
+        "year": "2016",
+        "sim": 0.4281842818428184
+      },
+      {
+        "source": "openalex",
+        "title": "Codes, Ciphers, and Cryptography—An Honors Colloquium",
+        "authors": [
+          "Michael A. Karls"
+        ],
+        "venue": "PRIMUS",
+        "year": "2009",
+        "sim": 0.36923076923076925
+      }
+    ],
+    "arxiv": null,
+    "flags": []
+  },
+  {
+    "entry": {
+      "key": "sebag2000",
+      "type": "book",
+      "author": "Sebag-Montefiore, Hugh",
+      "title": "Enigma: The Battle for the Code",
+      "venue": "",
+      "year": "2000"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "Enigma : the battle for the code",
+        "authors": [
+          "Hugh Sebag‐Montefiore"
+        ],
+        "venue": "Wiley eBooks",
+        "year": "2000",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "Enigma U-boats : breaking the code",
+        "authors": [
+          "Jak P. Mallmann Showell"
+        ],
+        "venue": "Naval Institute Press eBooks",
+        "year": "2000",
+        "sim": 0.6774193548387096
+      },
+      {
+        "source": "openalex",
+        "title": "Rebuilding the Bombe [Enigma code breaking machine]",
+        "authors": [
+          "D. Lenton"
+        ],
+        "venue": "IEE Review",
+        "year": "2001",
+        "sim": 0.27848101265822783
+      },
+      {
+        "source": "openalex",
+        "title": "Educational software application of the model of the enigma electromechanical cyber machine",
+        "authors": [
+          "Mykola Holovin",
+          "Nina Holovina"
+        ],
+        "venue": "ScienceRise: Pedagogical Education",
+        "year": "2026",
+        "sim": 0.24793388429752067
+      },
+      {
+        "source": "openalex",
+        "title": "Coming into Its Own: The Contribution of Intelligence at the Battle of Alam Halfa",
+        "authors": [
+          "Kevin D. Smith"
+        ],
+        "venue": "Military review",
+        "year": "2002",
+        "sim": 0.32727272727272727
+      }
+    ],
+    "arxiv": null,
+    "flags": [
+      "FIRST_AUTHOR: bib='Sebag-Montefiore, Hugh' vs ref='Hugh Sebag‐Montefiore'"
+    ]
+  },
+  {
+    "entry": {
+      "key": "kerckhoffs1883",
+      "type": "article",
+      "author": "Kerckhoffs, Auguste",
+      "title": "La cryptographie militaire",
+      "venue": "Journal des Sciences Militaires",
+      "year": "1883"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "Auguste Kerckhoffs et la cryptographie militaire",
+        "authors": [
+          "Philippe Guillot"
+        ],
+        "venue": "BibNum",
+        "year": "2023",
+        "sim": 0.7027027027027027
+      },
+      {
+        "source": "openalex",
+        "title": "La cryptographie militaire (Auguste Kerckhoffs, 1883)",
+        "authors": [
+          "Bibnum"
+        ],
+        "venue": "OpenEdition (OpenEdition)",
+        "year": "2013",
+        "sim": 0.6842105263157895
+      },
+      {
+        "source": "openalex",
+        "title": "La Cryptographie militaire, ou des Chiffres usités en temps de guerre, avec un nouveau procédé de déchiffrement applicable aux systèmes à double clef, par Aug. Kerckhoffs,...",
+        "authors": [
+          "August Kerckhoffs"
+        ],
+        "venue": "Virtual Defense Library (Ministerio de Defensa)",
+        "year": "1883",
+        "sim": 0.2751322751322751
+      },
+      {
+        "source": "openalex",
+        "title": "L'univers secret de la cryptographie",
+        "authors": [
+          "Gilles Dubertret"
+        ],
+        "venue": "Vuibert eBooks",
+        "year": "2017",
+        "sim": 0.5161290322580645
+      },
+      {
+        "source": "openalex",
+        "title": "Cryptographie - Mathématiques",
+        "authors": [
+          "Guy Chassé"
+        ],
+        "venue": "Mathématiques",
+        "year": "2000",
+        "sim": 0.6415094339622641
+      }
+    ],
+    "arxiv": null,
+    "flags": [
+      "UNMATCHED: verify manually via Crossref/OpenReview/GitHub"
+    ]
+  },
+  {
+    "entry": {
+      "key": "friedman1922",
+      "type": "book",
+      "author": "Friedman, William F.",
+      "title": "The Index of Coincidence and Its Applications in Cryptography",
+      "venue": "",
+      "year": "1922"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "Quantum cryptography",
+        "authors": [
+          "Nicolas Gisin",
+          "Grégoire Ribordy",
+          "Wolfgang Tittel",
+          "Hugo Zbinden"
+        ],
+        "venue": "Reviews of Modern Physics",
+        "year": "2002",
+        "sim": 0.3950617283950617
+      },
+      {
+        "source": "openalex",
+        "title": "Experimental quantum cryptography with qutrits",
+        "authors": [
+          "Simon Gröblacher",
+          "Thomas D. Jennewein",
+          "Alipasha Vaziri",
+          "Gregor Weihs",
+          "Anton Zeilinger"
+        ],
+        "venue": "New Journal of Physics",
+        "year": "2006",
+        "sim": 0.411214953271028
+      },
+      {
+        "source": "openalex",
+        "title": "Malware Detection using the Index of Coincidence",
+        "authors": [
+          "Bhavna Gurnani"
+        ],
+        "venue": "San José State University ScholarWorks (San Jose State University)",
+        "year": "2017",
+        "sim": 0.44036697247706424
+      },
+      {
+        "source": "openalex",
+        "title": "Signature schemes and applications to cryptographic protocol design",
+        "authors": [
+          "Anna Lysyanskaya",
+          "Ronald L. Rivest"
+        ],
+        "venue": "DSpace@MIT (Massachusetts Institute of Technology)",
+        "year": "2002",
+        "sim": 0.53125
+      },
+      {
+        "source": "openalex",
+        "title": "Determining Key Length Using A Coincidence Index in Cryptoanalysis",
+        "authors": [
+          "Mokhirakhon Khusanova"
+        ],
+        "venue": "Miasto Przyszłości",
+        "year": "2025",
+        "sim": 0.5196850393700787
+      }
+    ],
+    "arxiv": null,
+    "flags": [
+      "UNMATCHED: verify manually via Crossref/OpenReview/GitHub"
+    ]
+  },
+  {
+    "entry": {
+      "key": "brooke1996",
+      "type": "incollection",
+      "author": "Brooke, John",
+      "title": "{SUS}: A ``Quick and Dirty'' Usability Scale",
+      "venue": "Usability Evaluation in Industry",
+      "year": "1996"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "SUS: A 'Quick and Dirty' Usability Scale",
+        "authors": [
+          "john Brooke"
+        ],
+        "venue": "CRC Press eBooks",
+        "year": "1996",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "Validation of the System Usability Scale (SUS)",
+        "authors": [
+          "S. Camille Peres",
+          "Tri Minh Triet Pham",
+          "Ronald G. Phillips"
+        ],
+        "venue": "Proceedings of the Human Factors and Ergonomics Society Annual Meeting",
+        "year": "2013",
+        "sim": 0.4691358024691358
+      },
+      {
+        "source": "openalex",
+        "title": "The System Usability Scale: Past, Present, and Future",
+        "authors": [
+          "James R. Lewis"
+        ],
+        "venue": "International Journal of Human-Computer Interaction",
+        "year": "2018",
+        "sim": 0.4367816091954023
+      },
+      {
+        "source": "openalex",
+        "title": "Usability Evaluation In Industry",
+        "authors": [
+          "Patrick W. Jordan"
+        ],
+        "venue": "CRC Press eBooks",
+        "year": "1996",
+        "sim": 0.34782608695652173
+      },
+      {
+        "source": "openalex",
+        "title": "What is Usability? A Characterization based on ISO 9241-11 and ISO/IEC 25010",
+        "authors": [
+          "Maximilian Speicher"
+        ],
+        "venue": "arXiv",
+        "year": "2015",
+        "sim": 0.25
+      }
+    ],
+    "arxiv": null,
+    "flags": []
+  },
+  {
+    "entry": {
+      "key": "bangor2009",
+      "type": "article",
+      "author": "Bangor, Aaron and Kortum, Philip T. and Miller, James T.",
+      "title": "Determining What Individual {SUS} Scores Mean: Adding an Adjective Rating Scale",
+      "venue": "Journal of Usability Studies",
+      "year": "2009"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "Determining what individual SUS scores mean",
+        "authors": [
+          "Aaron W. Bangor",
+          "Philip T. Kortum",
+          "James T. Miller"
+        ],
+        "venue": "Journal of Usability Studies archive",
+        "year": "2009",
+        "sim": 0.7226890756302521
+      },
+      {
+        "source": "openalex",
+        "title": "Evaluasi Kebergunaan Aplikasi Soeselo Online Menggunakan Metode System Usability Scale (SUS), Sauro-Lewis CGS, dan Adjective Rating",
+        "authors": [
+          "Haries Anom Susetyo Aji Nugroho"
+        ],
+        "venue": "Infotek: Jurnal Informatika dan Teknologi",
+        "year": "2025",
+        "sim": 0.4039408866995074
+      },
+      {
+        "source": "openalex",
+        "title": "Using Evaluation to Inform the BioSense Platform: Results from a 2018 Survey",
+        "authors": [
+          "Cassandra N. Davis"
+        ],
+        "venue": "Online Journal of Public Health Informatics",
+        "year": "2019",
+        "sim": 0.23841059602649006
+      },
+      {
+        "source": "openalex",
+        "title": "Analisis Tingkat Usabilitas Website Perguruan Tinggi Menggunakan System Usability Scale (SUS)",
+        "authors": [
+          "Anita Wulansari",
+          "Asif Faroqi",
+          "Tri Lathif Mardi Suryanto"
+        ],
+        "venue": "Jurnal Teknologi Informasi dan Terapan",
+        "year": "2023",
+        "sim": 0.19161676646706588
+      },
+      {
+        "source": "openalex",
+        "title": "Psychometric Evaluation of the F-SUS: Creation and Validation of the French Version of the System Usability Scale",
+        "authors": [
+          "Guillaume Gronier",
+          "Alexandre Baudet"
+        ],
+        "venue": "International Journal of Human-Computer Interaction",
+        "year": "2021",
+        "sim": 0.3191489361702128
+      }
+    ],
+    "arxiv": null,
+    "flags": [
+      "UNMATCHED: verify manually via Crossref/OpenReview/GitHub"
+    ]
+  },
+  {
+    "entry": {
+      "key": "jurafsky2009",
+      "type": "book",
+      "author": "Jurafsky, Daniel and Martin, James H.",
+      "title": "Speech and Language Processing: An Introduction to Natural Language Processing, Computational Linguistics, and Speech Recognition",
+      "venue": "",
+      "year": "2009"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "Speech and Language Processing: An Introduction to Natural Language Processing, Computational Linguistics, and Speech Recognition",
+        "authors": [
+          "Daniel S. Jurafsky",
+          "James H. Martin"
+        ],
+        "venue": "",
+        "year": "2000",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "Speech and Language Processing: An Introduction to Natural Language Processing, Computational Linguistics and Speech Recognition, 2/E.",
+        "authors": [
+          "Jurafsky",
+          "Martin Martin"
+        ],
+        "venue": "",
+        "year": "2017",
+        "sim": 0.984375
+      },
+      {
+        "source": "openalex",
+        "title": "Finite-State Language Processing",
+        "authors": [
+          "Emmanuel Roche",
+          "Yves Schabes"
+        ],
+        "venue": "The MIT Press eBooks",
+        "year": "1997",
+        "sim": 0.27848101265822783
+      },
+      {
+        "source": "openalex",
+        "title": "An Introduction Natural Language Processing",
+        "authors": [],
+        "venue": "",
+        "year": "2019",
+        "sim": 0.5088757396449705
+      },
+      {
+        "source": "openalex",
+        "title": "Handbook of Natural Language Processing",
+        "authors": [
+          "Robert H. I. Dale",
+          "Hermann L. Moisl",
+          "Harold L. Somers"
+        ],
+        "venue": "Computational Linguistics",
+        "year": "2001",
+        "sim": 0.4121212121212121
+      }
+    ],
+    "arxiv": null,
+    "flags": []
+  },
+  {
+    "entry": {
+      "key": "manning1999",
+      "type": "book",
+      "author": "Manning, Christopher D. and Sch{\\\"u}tze, Hinrich",
+      "title": "Foundations of Statistical Natural Language Processing",
+      "venue": "",
+      "year": "1999"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "Foundations of statistical natural language processing",
+        "authors": [
+          "Christopher D. Manning",
+          "Hinrich Schütze"
+        ],
+        "venue": "",
+        "year": "1999",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "Foundations of statistical natural language processing",
+        "authors": [
+          "Gerhard Weikum"
+        ],
+        "venue": "ACM SIGMOD Record",
+        "year": "2002",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "Foundations of Statistical Natural Language Processing",
+        "authors": [
+          "Paul B. Kantor"
+        ],
+        "venue": "Information Retrieval",
+        "year": "2001",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "Book Reviews: Foundations of Statistical Natural Language Processing",
+        "authors": [
+          "Lillian Lee"
+        ],
+        "venue": "OLAC - Open Language Archives Community",
+        "year": "2000",
+        "sim": 0.8925619834710744
+      },
+      {
+        "source": "openalex",
+        "title": "Foundations of Statistical Natural Language Processing - Book Review.",
+        "authors": [
+          "Gerhard Weikum"
+        ],
+        "venue": "",
+        "year": "2002",
+        "sim": 0.9
+      }
+    ],
+    "arxiv": null,
+    "flags": []
+  },
+  {
+    "entry": {
+      "key": "cover2006",
+      "type": "book",
+      "author": "Cover, Thomas M. and Thomas, Joy A.",
+      "title": "Elements of Information Theory",
+      "venue": "",
+      "year": "2006"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "Elements of Information Theory",
+        "authors": [
+          "Thomas M. Cover",
+          "Joy A. Thomas"
+        ],
+        "venue": "Wiley eBooks",
+        "year": "2001",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "Elements of Information Theory",
+        "authors": [
+          "Thomas M. Cover",
+          "Joy A. Thomas"
+        ],
+        "venue": "Wiley eBooks",
+        "year": "2005",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "Elements of information theory",
+        "authors": [
+          "Thomas M. Cover",
+          "Joy A. Thomas"
+        ],
+        "venue": "zbMATH Open",
+        "year": "1991",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "Elements of Information Theory",
+        "authors": [
+          "Konrad Jacobs"
+        ],
+        "venue": "Birkhäuser Basel eBooks",
+        "year": "1992",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "Elements of Information Theory, Wiley Series in Telecommunications",
+        "authors": [
+          "Thomas M. Cover",
+          "Thomas Allen"
+        ],
+        "venue": "",
+        "year": "1991",
+        "sim": 0.631578947368421
+      }
+    ],
+    "arxiv": null,
+    "flags": []
+  },
+  {
+    "entry": {
+      "key": "menezes1996",
+      "type": "book",
+      "author": "Menezes, Alfred J. and van Oorschot, Paul C. and Vanstone, Scott A.",
+      "title": "Handbook of Applied Cryptography",
+      "venue": "",
+      "year": "1996"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "Handbook of Applied Cryptography",
+        "authors": [
+          "Alfred Menezes",
+          "Paul C. van Oorschot",
+          "Scott A. Vanstone"
+        ],
+        "venue": "CRC Press eBooks",
+        "year": "1997",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "Handbook of Applied Cryptography",
+        "authors": [
+          "Alfred Menezes",
+          "Paul C. van Oorschot",
+          "Scott A. Vanstone"
+        ],
+        "venue": "CRC Press eBooks",
+        "year": "2018",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "Handbook of applied cryptography",
+        "authors": [
+          "Alfred Menezes",
+          "Paul C. van Oorschot",
+          "Scott A. Vanstone",
+          "R. L. Rivest"
+        ],
+        "venue": "Choice Reviews Online",
+        "year": "1997",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "Handbook of Applied Cryptography.By Alfred J. Menezes, Paul C. van Oorschot, and Scott A. Vanstone,The Cryptographic Imagination: Secret Writing from Edgar Poe to the Internet.By Shawn James Rosenheim",
+        "authors": [
+          "Jeffrey O. Shallit",
+          "Alfred Menezes",
+          "Paul C. van Oorschot",
+          "Scott A. Vanstone",
+          "Shawn James Rosenheim"
+        ],
+        "venue": "American Mathematical Monthly",
+        "year": "1999",
+        "sim": 0.2831858407079646
+      },
+      {
+        "source": "openalex",
+        "title": "Cryptography Primer",
+        "authors": [],
+        "venue": "Springer eBooks",
+        "year": "2007",
+        "sim": 0.47058823529411764
+      }
+    ],
+    "arxiv": null,
+    "flags": []
+  },
+  {
+    "entry": {
+      "key": "anderson2020",
+      "type": "book",
+      "author": "Anderson, Ross",
+      "title": "Security Engineering: A Guide to Building Dependable Distributed Systems",
+      "venue": "",
+      "year": "2020"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "Security Engineering: A Guide to Building Dependable Distributed Systems",
+        "authors": [
+          "Ross J. Anderson"
+        ],
+        "venue": "Wiley eBooks",
+        "year": "2020",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "Security Engineering: A Guide to Building Dependable Distributed Systems",
+        "authors": [
+          "Ross J. Anderson"
+        ],
+        "venue": "",
+        "year": "2001",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "Review of Security Engineering: A Guide to Building Dependable Distributed Systems, 2nd Edition by Ross J. Anderson",
+        "authors": [
+          "Raphaël C.‐W. Phan"
+        ],
+        "venue": "Cryptologia",
+        "year": "2009",
+        "sim": 0.7759562841530054
+      },
+      {
+        "source": "openalex",
+        "title": "Security Engineering for Vehicular IT Systems",
+        "authors": [
+          "Marko Wolf"
+        ],
+        "venue": "Vieweg+Teubner eBooks",
+        "year": "2009",
+        "sim": 0.5689655172413793
+      },
+      {
+        "source": "openalex",
+        "title": "Developing cyber resilient systems: a systems security engineering approach",
+        "authors": [
+          "Ron Ross",
+          "Victoria Yan Pillitteri",
+          "Richard D. Graubart",
+          "Deborah J. Bodeau",
+          "Rosalie McQuaid"
+        ],
+        "venue": "",
+        "year": "2019",
+        "sim": 0.3310344827586207
+      }
+    ],
+    "arxiv": null,
+    "flags": []
+  },
+  {
+    "entry": {
+      "key": "fielding2000",
+      "type": "phdthesis",
+      "author": "Fielding, Roy Thomas",
+      "title": "Architectural Styles and the Design of Network-based Software Architectures",
+      "venue": "",
+      "year": "2000"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "Architectural styles and the design of network-based software architectures",
+        "authors": [
+          "Roy T. Fielding",
+          "Richard N. Taylor"
+        ],
+        "venue": "",
+        "year": "2000",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "Architectural Styles and the Design of Network-based Software Architectures (CHAPTER 5)",
+        "authors": [
+          "Roy T. Fielding"
+        ],
+        "venue": "",
+        "year": "2000",
+        "sim": 0.9375
+      },
+      {
+        "source": "openalex",
+        "title": "Software Architectural Styles for Network-based Applications",
+        "authors": [
+          "Roy T. Fielding"
+        ],
+        "venue": "",
+        "year": "1999",
+        "sim": 0.562962962962963
+      },
+      {
+        "source": "openalex",
+        "title": "Guiding Network-Centrtic Architectural Design: a Style-Based Approach",
+        "authors": [
+          "Amine Chigani"
+        ],
+        "venue": "VTechWorks (Virginia Tech)",
+        "year": "2007",
+        "sim": 0.4755244755244755
+      },
+      {
+        "source": "openalex",
+        "title": "Relating Software Requirements and Architectures",
+        "authors": [
+          "Paris Avgeriou",
+          "Ivan Mistrík",
+          "Patricia Lago",
+          "Jon G. Hall",
+          "John C. Grundy"
+        ],
+        "venue": "Springer eBooks",
+        "year": "2011",
+        "sim": 0.43902439024390244
+      }
+    ],
+    "arxiv": null,
+    "flags": []
+  },
+  {
+    "entry": {
+      "key": "fowler2002",
+      "type": "book",
+      "author": "Fowler, Martin",
+      "title": "Patterns of Enterprise Application Architecture",
+      "venue": "",
+      "year": "2002"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "Patterns of Enterprise Application Architecture",
+        "authors": [
+          "Martin Fowler"
+        ],
+        "venue": "",
+        "year": "2002",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "Assessing the Impact of Using Design Patterns of Enterprise Application Architecture",
+        "authors": [
+          "Artur Kamil Barczynski"
+        ],
+        "venue": "NVA (Nasjonalt vitenarkiv)",
+        "year": "2014",
+        "sim": 0.7175572519083969
+      },
+      {
+        "source": "openalex",
+        "title": "Patterns of Enterprise Application Architecture: Repository, Unit of Work, Lazy Load, and Service Layer",
+        "authors": [
+          "Bipin Joshi"
+        ],
+        "venue": "Apress eBooks",
+        "year": "2016",
+        "sim": 0.6438356164383562
+      },
+      {
+        "source": "openalex",
+        "title": "Architectural Patterns for Scalable and Secure Enterprise Applications",
+        "authors": [
+          "Rahul Nair"
+        ],
+        "venue": "International Journal of Scientific Research and Engineering Trends",
+        "year": "2020",
+        "sim": 0.5641025641025641
+      },
+      {
+        "source": "openalex",
+        "title": "The application of architectural and design patterns in enterprise systems",
+        "authors": [
+          "Kelly, Seamus"
+        ],
+        "venue": "Research@THEA",
+        "year": "2005",
+        "sim": 0.4462809917355372
+      }
+    ],
+    "arxiv": null,
+    "flags": []
+  },
+  {
+    "entry": {
+      "key": "duan2007",
+      "type": "article",
+      "author": "段桂华 and 段红松 and 潘卫敏 and 黄超",
+      "title": "基于组件的密码学虚拟实验平台的设计与实现",
+      "venue": "吉首大学学报(自然科学版)",
+      "year": "2007"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "基于dSPACE的微电网教学实验平台设计",
+        "authors": [
+          "Gaoxiang Li",
+          "黄晶晶",
+          "Hongzhi Pan",
+          "刘潇"
+        ],
+        "venue": "实验科学与技术",
+        "year": "2025",
+        "sim": 0.0
+      },
+      {
+        "source": "openalex",
+        "title": "基于Web的XR虚拟仿真实训平台架构设计与优化",
+        "authors": [
+          "张志斌"
+        ],
+        "venue": "电子通信与计算机科学",
+        "year": "2025",
+        "sim": 0.0
+      },
+      {
+        "source": "openalex",
+        "title": "基于虚拟化的云桌面管理平台设计要点与实现策略",
+        "authors": [
+          "刘杰华",
+          "梁洁华"
+        ],
+        "venue": "电子通信与计算机科学",
+        "year": "2024",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "结璘:通向 AGI/ASI 的连续经验回路",
+        "authors": [
+          "仕玺 江"
+        ],
+        "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+        "year": "2026",
+        "sim": 0.0
+      },
+      {
+        "source": "openalex",
+        "title": "基于CDIO理念的虚拟现实引擎开发课程教学设计与实践研究",
+        "authors": [
+          "文丽 熊"
+        ],
+        "venue": "Educational Theory and Research",
+        "year": "2024",
+        "sim": 0.0
+      }
+    ],
+    "arxiv": null,
+    "flags": [
+      "FIRST_AUTHOR: bib='段桂华' vs ref='刘杰华'"
+    ]
+  },
+  {
+    "entry": {
+      "key": "lin2012",
+      "type": "article",
+      "author": "林雪云",
+      "title": "二战完美密码机的再生",
+      "venue": "吉首大学学报(自然科学版)",
+      "year": "2012"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "第二遗传密码",
+        "authors": [
+          "承鲁 邹"
+        ],
+        "venue": "Chinese Science Bulletin (Chinese Version)",
+        "year": "2000",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "经典密码通信与量子密码通信的现状及发展趋势",
+        "authors": [
+          "飞 刘"
+        ],
+        "venue": "智能城市应用",
+        "year": "2023",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "冷战“长和平”与战略稳定的护栏机制",
+        "authors": [
+          "忻怿"
+        ],
+        "venue": "中山大学学报(社会科学版)",
+        "year": "2026",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "爱、婚姻与家庭——用人性底层逻辑破解亲密关系的密码",
+        "authors": [
+          "Guoping Hua"
+        ],
+        "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+        "year": "2023",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "面向计算机生成兵力的战术决策行为建模方法",
+        "authors": [
+          "刘军",
+          "梁宇婷",
+          "刘向军"
+        ],
+        "venue": "Journal of Northeastern University",
+        "year": "2026",
+        "sim": 1.0
+      }
+    ],
+    "arxiv": null,
+    "flags": [
+      "FIRST_AUTHOR: bib='林雪云' vs ref='承鲁 邹'"
+    ]
+  },
+  {
+    "entry": {
+      "key": "li2021",
+      "type": "article",
+      "author": "李德顺 and 姚姜源 and 羊秋玲 and 吴汉炜",
+      "title": "本科院校密码学课程体系建设研究与实践",
+      "venue": "高教学刊",
+      "year": "2021"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "密码学混合式课程建设探索",
+        "authors": [
+          "艺华 周",
+          "Wei‐Min Shi",
+          "宇光 杨",
+          "博 张"
+        ],
+        "venue": "教学方法创新与实践",
+        "year": "2021",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "“大思政课”背景下密码课程教学模式改革与实践",
+        "authors": [
+          "蒋芃",
+          "Lei Xu",
+          "祝烈煌"
+        ],
+        "venue": "教育与教法",
+        "year": "2026",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "“四维创优”赋能研究生课程思政建设与实践",
+        "authors": [
+          "滕莹雪",
+          "郭菁",
+          "艾新港"
+        ],
+        "venue": "中国现代教育学报",
+        "year": "2026",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "数字政府建设背景下营商环境与社会治理效能互动研究",
+        "authors": [
+          "张 志国"
+        ],
+        "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+        "year": "2026",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "医学院校儿科护理学课程思政建设应用",
+        "authors": [
+          "琳琳 孙"
+        ],
+        "venue": "国际教育论坛",
+        "year": "2020",
+        "sim": 1.0
+      }
+    ],
+    "arxiv": null,
+    "flags": [
+      "FIRST_AUTHOR: bib='李德顺' vs ref='艺华 周'"
+    ]
+  },
+  {
+    "entry": {
+      "key": "li2022",
+      "type": "article",
+      "author": "李德顺 and 姚姜源 and 吴汉炜",
+      "title": "基于模块化任务分解的应用密码学实验课程教学设计",
+      "venue": "电脑与电信",
+      "year": "2022"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "Python在财务管理中的应用研究",
+        "authors": [
+          "Zichen Zhao"
+        ],
+        "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+        "year": "2026",
+        "sim": 0.0
+      },
+      {
+        "source": "openalex",
+        "title": "“大思政课”背景下密码课程教学模式改革与实践",
+        "authors": [
+          "蒋芃",
+          "Lei Xu",
+          "祝烈煌"
+        ],
+        "venue": "教育与教法",
+        "year": "2026",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "基于“四真三化”理念的Java应用程序开发课程教学改革与实践",
+        "authors": [
+          "董春龙",
+          "赵丽敏",
+          "刘春媛"
+        ],
+        "venue": "教育学刊",
+        "year": "2026",
+        "sim": 0.0
+      },
+      {
+        "source": "openalex",
+        "title": "基于“BOPPPS+微课”的数据结构课程混合式教学设计",
+        "authors": [
+          "红艳 李",
+          "娟 张"
+        ],
+        "venue": "教育研究前沿进展",
+        "year": "2023",
+        "sim": 0.0
+      },
+      {
+        "source": "openalex",
+        "title": "基于CDIO理念的物联网技术课程实验教学研究",
+        "authors": [
+          "Chunyue Zhou",
+          "Mingyue Song",
+          "陶丹",
+          "Wenshan Zhao",
+          "高睿鹏"
+        ],
+        "venue": "实验科学与技术",
+        "year": "2024",
+        "sim": 0.0
+      }
+    ],
+    "arxiv": null,
+    "flags": [
+      "FIRST_AUTHOR: bib='李德顺' vs ref='蒋芃'"
+    ]
+  },
+  {
+    "entry": {
+      "key": "lidw2023",
+      "type": "article",
+      "author": "李大伟 and 郭华 and 李世中 and 张磊",
+      "title": "融合多层次实践的密码学实验课程建设",
+      "venue": "计算机教育",
+      "year": "2023"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "密码学混合式课程建设探索",
+        "authors": [
+          "艺华 周",
+          "Wei‐Min Shi",
+          "宇光 杨",
+          "博 张"
+        ],
+        "venue": "教学方法创新与实践",
+        "year": "2021",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "“大思政课”背景下密码课程教学模式改革与实践",
+        "authors": [
+          "蒋芃",
+          "Lei Xu",
+          "祝烈煌"
+        ],
+        "venue": "教育与教法",
+        "year": "2026",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "病理学实验课中探案式教学模式的构建与实践",
+        "authors": [
+          "张红",
+          "张东芳",
+          "赵丽微",
+          "闻娜",
+          "张以忠",
+          "钟秀宏",
+          "赵贵芳",
+          "赵东海"
+        ],
+        "venue": "Journal of Jilin Medical College",
+        "year": "2026",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "思政课教学融入运动解剖学课程的实践探索",
+        "authors": [
+          "李 宁"
+        ],
+        "venue": "教育思想理论研究",
+        "year": "2024",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "基于产教融合的微控制器课程开发与实践",
+        "authors": [
+          "朱莉娅",
+          "杨继全",
+          "顾红波"
+        ],
+        "venue": "南京师范大学学报（工程技术版）",
+        "year": "2026",
+        "sim": 1.0
+      }
+    ],
+    "arxiv": null,
+    "flags": [
+      "FIRST_AUTHOR: bib='李大伟' vs ref='艺华 周'"
+    ]
+  },
+  {
+    "entry": {
+      "key": "shen2023",
+      "type": "article",
+      "author": "申海霞 and 徐伟光 and 曹铁勇",
+      "title": "基于{BBF}模式的应用密码学实验教学探索",
+      "venue": "计算机教育",
+      "year": "2023"
+    },
+    "dblp": [],
+    "openalex": [],
+    "arxiv": null,
+    "flags": [
+      "UNMATCHED: verify manually via Crossref/OpenReview/GitHub"
+    ]
+  },
+  {
+    "entry": {
+      "key": "ou2023",
+      "type": "article",
+      "author": "欧庆于 and 罗芳 and 叶清",
+      "title": "“密码学课程综合设计”教学改革研究",
+      "venue": "教育教学论坛",
+      "year": "2023"
+    },
+    "dblp": [],
+    "openalex": [],
+    "arxiv": null,
+    "flags": [
+      "UNMATCHED: verify manually via Crossref/OpenReview/GitHub"
+    ]
+  },
+  {
+    "entry": {
+      "key": "shu2024",
+      "type": "article",
+      "author": "束妮娜 and 王怀习 and 王晨 and 刘超",
+      "title": "密码学课程教学内容与教学模式研究",
+      "venue": "大学",
+      "year": "2024"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "信息与计算科学专业《密码与信息安全》课程教学模式探讨",
+        "authors": [
+          "Yun Liu"
+        ],
+        "venue": "电子世界",
+        "year": "2014",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "“大思政课”背景下密码课程教学模式改革与实践",
+        "authors": [
+          "蒋芃",
+          "Lei Xu",
+          "祝烈煌"
+        ],
+        "venue": "教育与教法",
+        "year": "2026",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "篆刻艺术与古文字在中职美术教学中的融合研究",
+        "authors": [
+          "武晓辉"
+        ],
+        "venue": "教育与教法",
+        "year": "2025",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "我国高功率光纤激光技术学科方向的历程、现状、挑战与建议",
+        "authors": [
+          "周朴"
+        ],
+        "venue": "Infrared and Laser Engineering",
+        "year": "2023",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "密码学混合式课程建设探索",
+        "authors": [
+          "艺华 周",
+          "Wei‐Min Shi",
+          "宇光 杨",
+          "博 张"
+        ],
+        "venue": "教学方法创新与实践",
+        "year": "2021",
+        "sim": 1.0
+      }
+    ],
+    "arxiv": null,
+    "flags": [
+      "FIRST_AUTHOR: bib='束妮娜' vs ref='Yun Liu'"
+    ]
+  },
+  {
+    "entry": {
+      "key": "yao2024",
+      "type": "article",
+      "author": "姚宣霞 and 边胜琴",
+      "title": "现代密码学细粒度、层次化实验教学设计",
+      "venue": "计算机教育",
+      "year": "2024"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "新工科背景下以“创新、实践”为导向的密码学与网络安全课程教学改革",
+        "authors": [
+          "代敏君",
+          "李智凯"
+        ],
+        "venue": "教育与教法",
+        "year": "2025",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "三场统一理论——速度场本体论:从唯一公理到引力、电磁与物质结构",
+        "authors": [
+          "Guofu Ren"
+        ],
+        "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+        "year": "2026",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "AI赋能大学物理光学工程化教学探究与实践",
+        "authors": [
+          "佳丽 姚",
+          "倩倩 王"
+        ],
+        "venue": "现代教育前沿",
+        "year": "2026",
+        "sim": 0.0
+      },
+      {
+        "source": "openalex",
+        "title": "现代思辨哲学研究",
+        "authors": [
+          "刘, 兆伦"
+        ],
+        "venue": "PhilPapers (PhilPapers Foundation)",
+        "year": "2025",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "数字化背景下新工科专业实验室管理信息系统的设计与应用",
+        "authors": [
+          "王海"
+        ],
+        "venue": "自然科学前沿",
+        "year": "2025",
+        "sim": 1.0
+      }
+    ],
+    "arxiv": null,
+    "flags": [
+      "FIRST_AUTHOR: bib='姚宣霞' vs ref='代敏君'"
+    ]
+  },
+  {
+    "entry": {
+      "key": "zhang2024",
+      "type": "article",
+      "author": "张艳硕 and 卢泽 and 严梓洋 and 赵佳",
+      "title": "密码学课程中可证明安全的案例化教学设计",
+      "venue": "北京电子科技学院学报",
+      "year": "2024"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "我国高功率光纤激光技术学科方向的历程、现状、挑战与建议",
+        "authors": [
+          "周朴"
+        ],
+        "venue": "Infrared and Laser Engineering",
+        "year": "2023",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "课程思政视角下网络安全专业课的教学设计实践",
+        "authors": [
+          "宇 惠",
+          "静 杜",
+          "厚伟 康",
+          "怡玲 张",
+          "梦雪 唐",
+          "雪梅 向"
+        ],
+        "venue": "Educational Theory and Research",
+        "year": "2024",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "“大思政课”背景下密码课程教学模式改革与实践",
+        "authors": [
+          "蒋芃",
+          "Lei Xu",
+          "祝烈煌"
+        ],
+        "venue": "教育与教法",
+        "year": "2026",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "AI赋能线性代数课程的教学设计与实践",
+        "authors": [
+          "良晨 王",
+          "旭 潘"
+        ],
+        "venue": "教育教学与管理",
+        "year": "2026",
+        "sim": 0.0
+      },
+      {
+        "source": "openalex",
+        "title": "新工科背景下以“创新、实践”为导向的密码学与网络安全课程教学改革",
+        "authors": [
+          "代敏君",
+          "李智凯"
+        ],
+        "venue": "教育与教法",
+        "year": "2025",
+        "sim": 1.0
+      }
+    ],
+    "arxiv": null,
+    "flags": [
+      "FIRST_AUTHOR: bib='张艳硕' vs ref='周朴'"
+    ]
+  },
+  {
+    "entry": {
+      "key": "guo2024",
+      "type": "article",
+      "author": "郭超 and 刘浩 and 孙嘉禾",
+      "title": "交互式卫星通信虚拟仿真教学平台的设计与应用",
+      "venue": "北京电子科技学院学报",
+      "year": "2024"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "虚拟现实交互设计专业选修课教学策略研究",
+        "authors": [
+          "潘雨沛"
+        ],
+        "venue": "人文学刊",
+        "year": "2025",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "虚拟现实技术在计算机通信中的应用研究",
+        "authors": [
+          "宁 汤"
+        ],
+        "venue": "智能城市应用",
+        "year": "2025",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "新工科背景下医学院校虚拟仿真实践教学方法探究",
+        "authors": [
+          "永 周",
+          "蔚莉 田",
+          "晓晶 甘",
+          "卓依 何",
+          "文波 敬",
+          "莹莹 余"
+        ],
+        "venue": "Educational Theory and Research",
+        "year": "2024",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "虚拟仿真技术在周口店野外实践教学中的探索和实践",
+        "authors": [
+          "刘得文",
+          "Wang Genhou",
+          "徐德兵",
+          "魏玉帅"
+        ],
+        "venue": "Chinese Geological Education",
+        "year": "2024",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "基于桥梁虚拟实验室的桥梁工程教学模式创新研究",
+        "authors": [
+          "任雅露",
+          "刘昱",
+          "李昊"
+        ],
+        "venue": "中国科学与技术学报",
+        "year": "2026",
+        "sim": 1.0
+      }
+    ],
+    "arxiv": null,
+    "flags": [
+      "FIRST_AUTHOR: bib='郭超' vs ref='潘雨沛'"
+    ]
+  },
+  {
+    "entry": {
+      "key": "pan2026",
+      "type": "article",
+      "author": "潘林 and 徐伟光 and 申海霞 and 曹铁勇",
+      "title": "多层次任务驱动的哈希函数碰撞实验教学设计与实践研究",
+      "venue": "电脑知识与技术",
+      "year": "2026"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "新工科背景下以“创新、实践”为导向的密码学与网络安全课程教学改革",
+        "authors": [
+          "代敏君",
+          "李智凯"
+        ],
+        "venue": "教育与教法",
+        "year": "2025",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "人工智能背景下职业教育创新创业实训室建设的研究",
+        "authors": [
+          "武超 韦",
+          "受锦 蒋",
+          "春阳 李"
+        ],
+        "venue": "Educational Theory Observation",
+        "year": "2025",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "中国价值观:理念与实践",
+        "authors": [
+          "Baocheng Liu"
+        ],
+        "venue": "",
+        "year": "2022",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "网络空间安全专业计算机网络教学改革",
+        "authors": [
+          "潘珍梅"
+        ],
+        "venue": "现代教育探索",
+        "year": "2026",
+        "sim": 1.0
+      },
+      {
+        "source": "openalex",
+        "title": "新时代高职教育教学管理模式改革与创新路径探究",
+        "authors": [
+          "洁 张"
+        ],
+        "venue": "Educational Theory and Research",
+        "year": "2025",
+        "sim": 1.0
+      }
+    ],
+    "arxiv": null,
+    "flags": [
+      "FIRST_AUTHOR: bib='潘林' vs ref='代敏君'"
+    ]
+  },
+  {
+    "entry": {
+      "key": "vuejs",
+      "type": "misc",
+      "author": "{Vue.js Team}",
+      "title": "{Vue.js} 官方文档：渐进式 {JavaScript} 框架",
+      "venue": "\\url{https://cn.vuejs.org/guide/}",
+      "year": "2026"
+    },
+    "dblp": [],
+    "openalex": [],
+    "arxiv": null,
+    "flags": [
+      "UNMATCHED: verify manually via Crossref/OpenReview/GitHub"
+    ]
+  },
+  {
+    "entry": {
+      "key": "fastapi",
+      "type": "misc",
+      "author": "{FastAPI}",
+      "title": "{FastAPI} Documentation",
+      "venue": "\\url{https://fastapi.tiangolo.com/}",
+      "year": "2026"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "Python Backend Integration with Weather API using Flask and FastAPI",
+        "authors": [
+          "Komal, Khushi, Priti Choudhary, Dr.Vishal Shrivastava, Dr. Akhil Pandey, Er. Aarti Sharma"
+        ],
+        "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+        "year": "2026",
+        "sim": 0.1590909090909091
+      },
+      {
+        "source": "openalex",
+        "title": "GI: Building Machine Learning Microservices with FastAPI: A Practical Guide",
+        "authors": [
+          "Michal Bugala"
+        ],
+        "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+        "year": "2023",
+        "sim": 0.23404255319148937
+      },
+      {
+        "source": "openalex",
+        "title": "Model Deployment and API Integration Using FastAPI and Docker for AI Services",
+        "authors": [
+          "Ashwini N. Tikle",
+          "Pranali L. Katore",
+          "S. Satheesh Kumar"
+        ],
+        "venue": "",
+        "year": "2026",
+        "sim": 0.2857142857142857
+      },
+      {
+        "source": "openalex",
+        "title": "An Exploration of FastAPI: Comparative Insights and Practical Use Cases in Analyzing Publications from Academic Institution Websites and Google Scholar",
+        "authors": [
+          "Bhawna Singla"
+        ],
+        "venue": "Journal of Pioneering Artificial Intelligence Research",
+        "year": "2026",
+        "sim": 0.21052631578947367
+      },
+      {
+        "source": "openalex",
+        "title": "Securing FastAPI Applications with JWT Tokens and OAuth2 using axioms-fastapi",
+        "authors": [
+          "Abhishek Tiwari"
+        ],
+        "venue": "",
+        "year": "2025",
+        "sim": 0.2857142857142857
+      }
+    ],
+    "arxiv": null,
+    "flags": [
+      "UNMATCHED: verify manually via Crossref/OpenReview/GitHub"
+    ]
+  },
+  {
+    "entry": {
+      "key": "sqlite",
+      "type": "misc",
+      "author": "{SQLite Consortium}",
+      "title": "{SQLite} Documentation",
+      "venue": "\\url{https://www.sqlite.org/docs.html}",
+      "year": "2026"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "E-Commerce Platform Using SQLite",
+        "authors": [
+          "Michał Kieszek",
+          "Vincent Karovič",
+          "Iryna Ivanochko"
+        ],
+        "venue": "Studies in Systems, Decision and Control",
+        "year": "2021",
+        "sim": 0.23076923076923078
+      },
+      {
+        "source": "openalex",
+        "title": "CANOE Model Dataset: Annual SQLite Release 2025",
+        "authors": [
+          "Ian David Elder",
+          "David R. Turnbull",
+          "Thiago Rodrigues",
+          "Felipe Rashid Zetter Salcedo",
+          "Precious Afolabi",
+          "Tamar Meshulam",
+          "Cameron Wade",
+          "Joule A. Bergerson",
+          "Sara R. Hastings-Simon",
+          "Andrew J. Leach",
+          "H M Maclean",
+          "Sean T. McCoy",
+          "Juan Moreno‐Cruz",
+          "I. Daniel Posen",
+          "Sylvia Sleep"
+        ],
+        "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+        "year": "2026",
+        "sim": 0.2727272727272727
+      },
+      {
+        "source": "openalex",
+        "title": "SQLite migration preservation: experiment harness and data",
+        "authors": [
+          "Oleksandr Kholodniak"
+        ],
+        "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+        "year": "2026",
+        "sim": 0.33766233766233766
+      },
+      {
+        "source": "openalex",
+        "title": "SQLite",
+        "authors": [
+          "Dirk Pawlaszczyk"
+        ],
+        "venue": "Springer eBooks",
+        "year": "2022",
+        "sim": 0.46153846153846156
+      },
+      {
+        "source": "openalex",
+        "title": "SQLiteCodeCert: Pure-Init Lean 4.37.0 & C11 ASan/UBSan Real-Code Formal Verification Suite for sqlite/sqlite (post-version-3.55.0)",
+        "authors": [
+          "Jordan D. Endres"
+        ],
+        "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+        "year": "2026",
+        "sim": 0.16551724137931034
+      }
+    ],
+    "arxiv": null,
+    "flags": [
+      "UNMATCHED: verify manually via Crossref/OpenReview/GitHub"
+    ]
+  },
+  {
+    "entry": {
+      "key": "pytest",
+      "type": "misc",
+      "author": "{pytest Development Team}",
+      "title": "pytest Documentation",
+      "venue": "\\url{https://docs.pytest.org/}",
+      "year": "2026"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "Testing with Jupyter notebooks: NoteBook VALidation (nbval) plug-in for pytest",
+        "authors": [
+          "Hans Fangohr",
+          "Vidar Tonaas Fauske",
+          "Thomas A. Kluyver",
+          "Maximilian Albert",
+          "Oliver Laslett",
+          "David Cortés‐Ortuño",
+          "Marijan Beg",
+          "Min Ragan-Kelly"
+        ],
+        "venue": "arXiv",
+        "year": "2020",
+        "sim": 0.12631578947368421
+      },
+      {
+        "source": "openalex",
+        "title": "Domain-Oriented BDD using Pytest: A Design- Focused Approach to Reusable Behaviour Specifications",
+        "authors": [
+          "Chiranjeevulu Reddy Kasaram"
+        ],
+        "venue": "International Journal of Research Publications in Engineering, Technology and Management",
+        "year": "2024",
+        "sim": 0.3130434782608696
+      },
+      {
+        "source": "openalex",
+        "title": "pytest-ranking: A Regression Test Prioritization Tool for Python",
+        "authors": [
+          "Runxiang Cheng",
+          "Kaiyao Ke",
+          "Darko Marinov"
+        ],
+        "venue": "ACM Joint European Software Engineering Conference and Symposium on the Foundations of Software Engineering (ESEC/FSE)",
+        "year": "2025",
+        "sim": 0.3614457831325301
+      },
+      {
+        "source": "openalex",
+        "title": "Моделювання автоматизованого тестування текстових логів робототехнічних систем на базі PYTEST",
+        "authors": [
+          "Д.В. Лопатка",
+          "Svitlana Hryshchenko",
+          "Владислав Олександрович Ніжегородцев",
+          "Оксана Гладченко"
+        ],
+        "venue": "ВІСНИК СХІДНОУКРАЇНСЬКОГО НАЦІОНАЛЬНОГО УНІВЕРСИТЕТУ імені Володимира Даля",
+        "year": "2026",
+        "sim": 0.46153846153846156
+      },
+      {
+        "source": "openalex",
+        "title": "FlakeFighters: A Pytest Plugin to Detect Flaky Test Failures",
+        "authors": [
+          "Michael S. Foster",
+          "Owain Parry",
+          "Michael L. Hilton",
+          "Gregory M. Kapfhammer",
+          "Phil McMinn"
+        ],
+        "venue": "IEEE/ACM International Conference on Automated Software Engineering (ASE)",
+        "year": "2026",
+        "sim": 0.27848101265822783
+      }
+    ],
+    "arxiv": null,
+    "flags": [
+      "UNMATCHED: verify manually via Crossref/OpenReview/GitHub"
+    ]
+  },
+  {
+    "entry": {
+      "key": "nielsen2024",
+      "type": "misc",
+      "author": "Nielsen, Jakob",
+      "title": "10 Usability Heuristics for User Interface Design",
+      "venue": "\\url{https://www.nngroup.com/articles/ten-usability-heuristics/}",
+      "year": "2024"
+    },
+    "dblp": [],
+    "openalex": [
+      {
+        "source": "openalex",
+        "title": "Towards stress-less user interfaces: 10 design heuristics based on the psychophysiology of stress",
+        "authors": [
+          "Neema Moraveji",
+          "Charlton Soesanto"
+        ],
+        "venue": "CHI Conference Extended Abstracts on Human Factors in Computing Systems (CHI EA)",
+        "year": "2012",
+        "sim": 0.3724137931034483
+      },
+      {
+        "source": "openalex",
+        "title": "Usability enhancement based on usability heuristics: An examination of the underlying mechanism utilizing the psychological–refractory–period paradigm",
+        "authors": [
+          "Kyung Hun Jung",
+          "Jack T. Labriola",
+          "Jack Krebs",
+          "Tiara Sawyer"
+        ],
+        "venue": "Applied Ergonomics",
+        "year": "2021",
+        "sim": 0.3434343434343434
+      },
+      {
+        "source": "openalex",
+        "title": "Extending the Usability of Heuristics for Design and Evaluation: Lead, Follow, and Get Out of the Way",
+        "authors": [
+          "Robert J. Kamper"
+        ],
+        "venue": "International Journal of Human-Computer Interaction",
+        "year": "2002",
+        "sim": 0.43537414965986393
+      },
+      {
+        "source": "openalex",
+        "title": "Dix principes heuristiques pour le design d’interfaces (Jakob Nielsen)",
+        "authors": [
+          "Laurence Laurence"
+        ],
+        "venue": "",
+        "year": "2016",
+        "sim": 0.5299145299145299
+      },
+      {
+        "source": "openalex",
+        "title": "User interface redesign in a point rewards mobile application using usability testing method",
+        "authors": [
+          "Serdi Akbar Maulana",
+          "Amalia Suzianti"
+        ],
+        "venue": "International Conference on Communication and Information Processing (ICCIP)",
+        "year": "2019",
+        "sim": 0.2978723404255319
+      }
+    ],
+    "arxiv": null,
+    "flags": [
+      "UNMATCHED: verify manually via Crossref/OpenReview/GitHub"
+    ]
+  }
+]
