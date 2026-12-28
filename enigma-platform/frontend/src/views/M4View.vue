@@ -1,324 +1,381 @@
 <script setup>
-import { computed, onMounted, reactive, ref } from 'vue'
-import { useEnigmaStore } from '../stores/enigma'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import api from '../api'
+import { useEnigmaStore } from '../stores/enigma'
 
 const store = useEnigmaStore()
+const frame = ref(null)
+const ready = ref(false)
 
-// M4（四转子海军型）：最左侧为不步进的希腊转子 Beta / Gamma，
-// 其余三只从 I~VIII 中选，反射器使用薄反射器 B-Thin / C-Thin。
+// 四转子：最左希腊转子（无缺口、不步进）+ 三只步进转子 + 薄反射器
 const greek = ref('Beta')
-const stepping = reactive(['I', 'II', 'III'])
-const positions = reactive(['A', 'A', 'A', 'A'])
-const rings = reactive(['A', 'A', 'A', 'A'])
+const rotorL = ref('I')
+const rotorM = ref('II')
+const rotorR = ref('III')
+const positions = ref('AAAA')
+const rings = ref('AAAA')
 const reflector = ref('B-Thin')
-const plugboard = ref('')
+const plugs = ref('')
+
 const text = ref('THEWEATHERREPORTFORTHENORTHSECTOR')
-const result = ref('')
-const detail = ref(null)
-const loading = ref(false)
-const mode = ref('encrypt')
+const message = ref('')
+const state = ref({ text: '', out: '', windows: [], error: '' })
+const check = ref(null)
 
-const greekOptions = computed(() =>
-  store.rotorMeta.filter((r) => r.greek).map((r) => r.name),
-)
-const steppingOptions = computed(() =>
-  store.rotorMeta.filter((r) => !r.greek).map((r) => r.name),
-)
-const reflectorOptions = computed(() =>
-  store.reflectorMeta.filter((r) => r.thin).map((r) => r.name),
-)
+let timer = null
 
-const config = computed(() => ({
-  rotors: [greek.value, ...stepping],
-  positions: [...positions],
-  rings: [...rings],
-  reflector: reflector.value,
-  plugboard: plugboard.value,
-}))
+const greekOptions = computed(() => store.rotorMeta.filter((r) => r.greek).map((r) => r.name))
+const steppingOptions = computed(() => store.rotorMeta.filter((r) => !r.greek).map((r) => r.name))
+const reflectorOptions = computed(() => store.reflectorMeta.filter((r) => r.thin))
 
-const pathCount = computed(() => detail.value?.details?.[0]?.path?.length || 0)
-const stepInfo = computed(() => {
-  const items = detail.value?.details || []
-  return items.length ? items[items.length - 1].step : null
-})
+const outText = computed(() => group(state.value.out || ''))
+const windowsText = computed(() => (state.value.windows || []).join(' ') || '—')
 
-function letterInput(e) {
-  const v = (e.target.value || '').toUpperCase().replace(/[^A-Z]/g, '').slice(-1)
-  e.target.value = v || e.target.value
-  return v
+function group(s) {
+  return (s.match(/.{1,5}/g) || []).join(' ')
 }
 
-function setPosition(i, e) {
-  const v = letterInput(e)
-  if (v) positions[i] = v
+function api3d() {
+  const win = frame.value?.contentWindow
+  return win && win.__enigmaEmbed ? win.__enigmaEmbed : null
 }
 
-function setRing(i, e) {
-  const v = letterInput(e)
-  if (v) rings[i] = v
+function readState() {
+  const a = api3d()
+  if (a) state.value = a.state()
 }
 
-async function run() {
-  if (!text.value.trim()) {
-    store.notify('请先输入文本', 'error')
+function config() {
+  return {
+    rotors: [greek.value.toUpperCase(), rotorL.value, rotorM.value, rotorR.value],
+    reflector: reflector.value === 'C-Thin' ? 'CTHIN' : 'BTHIN',
+    rings: (rings.value || 'AAAA').toUpperCase(),
+    pos: (positions.value || 'AAAA').toUpperCase(),
+    plugs: plugs.value.trim().toUpperCase(),
+  }
+}
+
+function applyConfig() {
+  const a = api3d()
+  if (!a) return
+  a.apply(config())
+  state.value = a.message(message.value)
+}
+
+function run() {
+  const a = api3d()
+  if (!a) {
+    store.notify('3D 场景还在载入，请稍等', 'error')
     return
   }
-  loading.value = true
-  try {
-    const payload = { config: config.value, text: text.value, trace: true }
-    const r =
-      mode.value === 'encrypt' ? await api.encrypt(payload.config, payload.text, true)
-        : await api.decrypt(payload.config, payload.text, true)
-    result.value = r.result
-    detail.value = r
-  } catch (e) {
-    store.notify(e.message, 'error')
-  } finally {
-    loading.value = false
+  message.value = text.value
+  applyConfig()
+  if (state.value.error) {
+    store.notify(state.value.error, 'error')
+    return
+  }
+  ;[greek.value, rotorL.value, rotorM.value, rotorR.value].forEach((r) => store.trackRotor(r))
+  api.unlock('first_message').catch(() => {})
+  check.value = null
+}
+
+// 连续按 30 次键，验证希腊转子不参与步进
+function verifyGreekFixed() {
+  const a = api3d()
+  if (!a) return
+  a.apply(config())
+  const start = a.message('').windows[0]
+  const after = a.message('A'.repeat(30))
+  message.value = 'A'.repeat(30)
+  state.value = after
+  check.value = {
+    before: start,
+    after: after.windows[0],
+    stepping: after.windows.slice(1).join(' '),
+    stable: start === after.windows[0],
+    out: after.out,
   }
 }
 
 function reset() {
   greek.value = 'Beta'
-  stepping.splice(0, 3, 'I', 'II', 'III')
-  positions.splice(0, 4, 'A', 'A', 'A', 'A')
-  rings.splice(0, 4, 'A', 'A', 'A', 'A')
+  rotorL.value = 'I'
+  rotorM.value = 'II'
+  rotorR.value = 'III'
+  positions.value = 'AAAA'
+  rings.value = 'AAAA'
   reflector.value = 'B-Thin'
-  plugboard.value = ''
-  result.value = ''
-  detail.value = null
+  plugs.value = ''
+  message.value = text.value
+  check.value = null
+  applyConfig()
 }
 
-onMounted(async () => {
+function onFrameLoad() {
+  ready.value = true
+  applyConfig()
+}
+
+onMounted(() => {
+  timer = setInterval(readState, 500)
   if (!store.rotorMeta.length) {
-    try {
-      await store.loadMeta()
-    } catch (e) {
-      store.notify('后端未启动，无法读取转子数据', 'error')
-    }
+    store.loadMeta().catch(() => store.notify('后端未启动，无法读取转子数据', 'error'))
   }
+})
+
+onBeforeUnmount(() => {
+  if (timer) clearInterval(timer)
 })
 </script>
 
 <template>
-  <div class="page">
-    <div class="page-head">
-      <div>
-        <h1>四转子 M4</h1>
-        <p>
-          海军型 M4 在三个步进转子左侧加了一只「希腊转子」Beta / Gamma。它没有缺口，
-          所以永远不参与步进；为了容纳第四只转子，反射器换成了更薄的 B-Thin / C-Thin。
-          这一页用来验证四转子配置下的加解密与步进行为。
-        </p>
-      </div>
+  <div class="m4">
+    <div class="stage">
+      <iframe
+        ref="frame"
+        class="frame"
+        src="/enigma/index.html?embed=1"
+        title="3D 四转子 M4"
+        allow="fullscreen"
+        @load="onFrameLoad"
+      />
+      <div v-if="!ready" class="loading">3D 场景载入中…</div>
     </div>
 
-    <div class="grid grid-side">
+    <aside class="panel">
       <div class="card">
         <div class="card-title">M4 配置</div>
 
-        <div class="group">
-          <div class="group-label">希腊转子（最左，不步进）</div>
-          <select v-model="greek" style="width: 100%">
+        <label class="field">
+          <span>希腊转子（最左，永不步进）</span>
+          <select v-model="greek" @change="applyConfig">
             <option v-for="r in greekOptions" :key="r" :value="r">{{ r }}</option>
           </select>
-        </div>
+        </label>
 
-        <div class="group">
-          <div class="group-label">步进转子（左 → 右）</div>
-          <div class="triple">
-            <select v-for="(_, i) in stepping" :key="'r' + i" v-model="stepping[i]">
-              <option v-for="r in steppingOptions" :key="r + i" :value="r">{{ r }}</option>
+        <div class="field">
+          <span>步进转子 · 左 → 右</span>
+          <div class="three">
+            <select v-model="rotorL" @change="applyConfig">
+              <option v-for="r in steppingOptions" :key="'l' + r" :value="r">{{ r }}</option>
+            </select>
+            <select v-model="rotorM" @change="applyConfig">
+              <option v-for="r in steppingOptions" :key="'m' + r" :value="r">{{ r }}</option>
+            </select>
+            <select v-model="rotorR" @change="applyConfig">
+              <option v-for="r in steppingOptions" :key="'r' + r" :value="r">{{ r }}</option>
             </select>
           </div>
         </div>
 
-        <div class="group">
-          <div class="group-label">窗口位置</div>
-          <div class="quad">
-            <input
-              v-for="(_, i) in positions"
-              :key="'p' + i"
-              type="text"
-              maxlength="1"
-              :value="positions[i]"
-              @change="setPosition(i, $event)"
-            />
-          </div>
+        <div class="two">
+          <label class="field">
+            <span>起始窗口（四只）</span>
+            <input v-model="positions" maxlength="4" class="mono" style="text-align: center; letter-spacing: 3px" @change="applyConfig" />
+          </label>
+          <label class="field">
+            <span>环设置（四只）</span>
+            <input v-model="rings" maxlength="4" class="mono" style="text-align: center; letter-spacing: 3px" @change="applyConfig" />
+          </label>
         </div>
 
-        <div class="group">
-          <div class="group-label">环设置</div>
-          <div class="quad">
-            <input
-              v-for="(_, i) in rings"
-              :key="'g' + i"
-              type="text"
-              maxlength="1"
-              :value="rings[i]"
-              @change="setRing(i, $event)"
-            />
-          </div>
-        </div>
-
-        <div class="group">
-          <div class="group-label">薄反射器</div>
+        <div class="field">
+          <span>反射器（薄型）</span>
           <div class="row">
             <button
               v-for="r in reflectorOptions"
-              :key="r"
+              :key="r.name"
               class="chip"
-              :class="{ on: reflector === r }"
-              @click="reflector = r"
-            >{{ r }}</button>
+              :class="{ on: reflector === r.name }"
+              @click="reflector = r.name; applyConfig()"
+            >{{ r.name }}</button>
           </div>
         </div>
 
-        <div class="group">
-          <div class="group-label">插线板</div>
-          <input v-model="plugboard" placeholder="例如 AM FI NV" style="width: 100%" />
-        </div>
-
-        <div class="row" style="margin-top: 14px">
-          <button class="sm" @click="reset">重置</button>
-          <span class="dim mono">{{ config.rotors.join('-') }}</span>
-        </div>
+        <label class="field">
+          <span>插线板（如 AM FI）</span>
+          <input v-model="plugs" class="mono" placeholder="AM FI" @change="applyConfig" />
+        </label>
       </div>
 
       <div class="card">
-        <div class="card-title">
-          加解密
-          <span class="hint">四转子：插线板 + 4 去程 + 反射器 + 4 回程 + 插线板 + 灯板</span>
+        <div class="card-title">加解密</div>
+        <label class="field">
+          <span>输入</span>
+          <textarea v-model="text" rows="3" class="mono" />
+        </label>
+        <div class="row" style="margin: 10px 0">
+          <button class="primary" @click="run">执行</button>
+          <button class="ghost sm" @click="reset">重置</button>
         </div>
 
-        <textarea v-model="text" rows="4" placeholder="输入要加密或解密的文本"></textarea>
+        <div class="out mono">{{ outText || '—' }}</div>
 
-        <div class="row" style="margin-top: 12px">
-          <select v-model="mode" style="width: 120px">
-            <option value="encrypt">加密</option>
-            <option value="decrypt">解密</option>
-          </select>
-          <button class="primary" :disabled="loading" @click="run">
-            {{ loading ? '计算中…' : '执行' }}
-          </button>
-          <span v-if="pathCount" class="dim">信号路径 {{ pathCount }} 段</span>
+        <div class="meta">
+          <span>窗口（四只）<b class="mono">{{ windowsText }}</b></span>
+          <span>信号路径 <b class="mono">12 段</b></span>
         </div>
 
-        <div v-if="result" class="result">
-          <div class="res-label dim">结果</div>
-          <div class="res-text mono">{{ result }}</div>
+        <p v-if="state.error" class="err">{{ state.error }}</p>
+      </div>
 
-          <div v-if="detail?.positions_after" class="res-meta">
-            <span class="dim">结束位置</span>
-            <b class="mono">{{ detail.positions_after.join(' ') }}</b>
-          </div>
-
-          <div v-if="stepInfo" class="note" style="margin-top: 12px">
-            最后一次按键的步进：{{ stepInfo.before.join('') }} → {{ stepInfo.after.join('') }}，
-            {{ stepInfo.reason }}
-          </div>
+      <div class="card">
+        <div class="card-title">实验：希腊转子不步进</div>
+        <p class="tip" style="margin: 0 0 8px">
+          连续按 30 次 A，观察四只窗口：只有右侧三只变化，最左的希腊转子始终停在起始字母。
+        </p>
+        <div class="row">
+          <button class="primary sm" @click="verifyGreekFixed">连续按 30 次</button>
         </div>
-
-        <div class="note info" style="margin-top: 16px">
-          希腊转子没有缺口，因此即使连续按键几十次，它的窗口字母也始终不变；
-          这正是四转子机与三转子机在步进机构上的唯一区别。
+        <div v-if="check" class="check mono">
+          <div>按前最左窗口：{{ check.before }}</div>
+          <div>按后最左窗口：{{ check.after }} · {{ check.stable ? '未变化（符合预期）' : '发生了变化（异常）' }}</div>
+          <div>三只步进转子：{{ check.stepping }}</div>
+          <div>30 个 A 的密文：{{ check.out }}</div>
         </div>
       </div>
-    </div>
+
+      <p class="tip">
+        M4 = 希腊转子 + 三只步进转子 + 薄反射器；因为多了一只转子，信号路径从 10 段变成 12 段。
+      </p>
+    </aside>
   </div>
 </template>
 
 <style scoped>
-.page-head {
-  margin-bottom: 18px;
-}
-
-.hint {
-  margin-left: auto;
-  font-size: 11px;
-  color: var(--text-faint);
-  text-transform: none;
-  letter-spacing: 0;
-}
-
-.group {
-  margin-bottom: 14px;
-}
-
-.group-label {
-  font-size: 11px;
-  color: var(--text-faint);
-  letter-spacing: 0.6px;
-  margin-bottom: 6px;
-}
-
-.triple,
-.quad {
+.m4 {
   display: grid;
-  gap: 7px;
+  grid-template-columns: minmax(0, 1fr) 372px;
+  height: calc(100vh - 62px);
 }
 
-.triple {
+.stage {
+  position: relative;
+  background: #0b0d10;
+  overflow: hidden;
+}
+
+.frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--text-faint);
+  font-size: 13px;
+  background: #0b0d10;
+}
+
+.panel {
+  padding: 14px 14px 24px;
+  overflow-y: auto;
+  border-left: 1px solid var(--line);
+  background: var(--bg-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.three {
+  display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
 }
 
-.quad {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-.quad input {
-  text-align: center;
-  font-family: var(--mono);
-  font-weight: 700;
-  color: var(--amber);
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
 }
 
 .chip {
   flex: 1;
-  min-width: 74px;
-  padding: 6px 0;
+  padding: 7px 0;
+  border-radius: 8px;
+  border: 1px solid var(--line-soft);
+  background: #131a20;
+  color: var(--text-dim);
   font-family: var(--mono);
   font-size: 12.5px;
-  background: #131a20;
+  cursor: pointer;
 }
 
 .chip.on {
-  background: rgba(210, 162, 76, 0.16);
   border-color: var(--brass);
+  background: rgba(210, 162, 76, 0.12);
   color: var(--amber);
   font-weight: 700;
 }
 
-.result {
-  margin-top: 16px;
-  padding: 12px 14px;
-  border-radius: 9px;
-  background: #131a20;
+.out {
+  padding: 10px 12px;
+  min-height: 52px;
+  border-radius: 8px;
+  background: #0f1418;
   border: 1px solid var(--line-soft);
-}
-
-.res-label {
-  font-size: 11px;
-  margin-bottom: 6px;
-}
-
-.res-text {
+  color: var(--amber);
   font-size: 13px;
-  letter-spacing: 1.6px;
+  letter-spacing: 2px;
   word-break: break-all;
-  line-height: 1.9;
+  line-height: 1.8;
 }
 
-.res-meta {
+.meta {
   display: flex;
+  justify-content: space-between;
   gap: 10px;
-  align-items: baseline;
   margin-top: 10px;
-  font-size: 12px;
+  font-size: 11.5px;
+  color: var(--text-faint);
 }
 
-.dim {
+.meta b {
+  color: var(--text-dim);
+}
+
+.check {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #131a20;
+  font-size: 11.5px;
+  color: var(--text-dim);
+  line-height: 2;
+  word-break: break-all;
+}
+
+.err {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: #f87171;
+}
+
+.tip {
+  margin: 0;
+  font-size: 11.5px;
   color: var(--text-faint);
+  line-height: 1.8;
+}
+
+@media (max-width: 1024px) {
+  .m4 {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+  }
+
+  .stage {
+    height: 56vh;
+  }
+
+  .panel {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
 }
 </style>
