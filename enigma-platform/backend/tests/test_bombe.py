@@ -137,3 +137,16 @@ if __name__ == "__main__":
     import pytest
 
     sys.exit(pytest.main([__file__, "-v"]))
+
+
+def test_bombe_search_orders_scope():
+    """转子排列未知时，扫描范围应为 60 种排列 × 26³，且返回结构完整。"""
+    from app.core.bombe import bombe_search
+    from app.core.machine import Enigma
+
+    m = Enigma(("I", "II", "III"), "XQK", ("A", "A", "A"), "B")
+    cipher, _ = m.process("THEWEATHERTODAYISFINEOVERTHENORTHERN" * 2)
+    res = bombe_search(cipher, "THEWEATHER", offset=0, search_orders=True, time_limit=1.0)
+    assert res["total"] == 60 * 26 ** 3
+    assert len(res["orders"]) == 60
+    assert "survival_rate" in res and "contradictions" in res

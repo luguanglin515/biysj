@@ -176,6 +176,38 @@ def exp7_keyspace() -> None:
     print(f"| 再计入环设置（未折算） | {full['total']:.2e} | {full['log10']} |")
 
 
+def exp8_order_search() -> None:
+    """E8：转子排列也未知时的 Bombe（60 种排列 × 26³ 起始位置）。"""
+    from app.core.bombe import bombe_search
+
+    print("\n## E8 转子排列未知的 Bombe 搜索（60 种排列 × 17576 起始位置）\n")
+    plain = SOURCE[:200]
+    plug = parse_plugboard("AM BK CX DQ EU FS")
+    cipher = encrypt(plain, plugboard=plug)
+    crib = plain[:12]
+    started = time.perf_counter()
+    res = bombe_search(
+        cipher, crib,
+        rings=RINGS, reflector=REFLECTOR,
+        offset=0, search_orders=True, max_candidates=20,
+    )
+    elapsed = time.perf_counter() - started
+    top = res["candidates"][0] if res["candidates"] else {}
+    print("| 项目 | 数值 |")
+    print("| --- | --- |")
+    print(f"| 检验的（排列，起始位置）组合数 | {res['total']} |")
+    print(f"| 被结构矛盾排除 | {res['contradictions']} |")
+    print(f"| 通过结构检验并进入插线板推导 | {res['total'] - res['contradictions']} |")
+    print(f"| 存活率 | {res['survival_rate']:.4%} |")
+    print(f"| 耗时/s | {elapsed:.2f} |")
+    print(f"| 候选数（保留上限 20） | {res['candidate_count']} |")
+    print(f"| 首选排列 | {top.get('rotors')} |")
+    print(f"| 首选起始位置 | {top.get('positions')} |")
+    print(f"| 首选插线板 | {top.get('plugboard')} |")
+    print(f"| 是否命中真实配置 | "
+          f"{'是' if list(top.get('rotors', [])) == list(ROTORS) and top.get('positions') == KEY else '否'} |")
+
+
 def main() -> None:
     print("# 补充实验实测数据（2026-12-28）")
     print("\n运行环境：Windows 11，Python 3.13，单机回环，不计网络延迟。")
@@ -187,6 +219,7 @@ def main() -> None:
     exp5_ic()
     exp6_performance()
     exp7_keyspace()
+    exp8_order_search()
     print("\n## 说明\n")
     print("- E1 的“按键序号”自 1 起计；判据见该节。")
     print("- E2 的“可行偏移”指未出现“明文字母等于同位置密文字母”的偏移。")
