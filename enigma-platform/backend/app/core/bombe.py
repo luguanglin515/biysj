@@ -202,43 +202,60 @@ def build_menu(ciphertext: str, crib: str, offset: int = 0) -> Dict[str, object]
 # 插线板推导：闭包传播 + 假设回溯
 # ----------------------------------------------------------------------
 def _propagate(s: List[int], pairs: Sequence[Tuple[int, int]], maps: Sequence[Tuple[tuple, ...]]) -> bool:
-    """在已有假设下反复施加约束，直到不再产生新结论或出现矛盾。"""
+    """在已有假设下反复施加约束，直到不再产生新结论或出现矛盾。
+
+    核心置换的七步映射就地展开，省去每次约束的函数调用；约束数量很小
+    （一条菜单边一条约束），全表扫描到不再变化为止比维护邻接表更划算。
+    """
+    n = len(pairs)
     while True:
         changed = False
-        for i in range(len(pairs)):
+        for i in range(n):
             p, c = pairs[i]
-            m = maps[i]
+            f0, f1, f2, b0, b1, b2, refl = maps[i]
             sp = s[p]
             sc = s[c]
             if sp >= 0 and sc >= 0:
-                # 两个端点都已确定：必须满足 b = E(S(p)) = S(c)
-                if _apply(m, sp) != sc:
+                x = f2[sp]
+                x = f1[x]
+                x = f0[x]
+                x = refl[x]
+                x = b0[x]
+                x = b1[x]
+                x = b2[x]
+                if x != sc:
                     return False
-            elif sp >= 0:
-                b = _apply(m, sp)
-                if s[b] >= 0:
-                    if s[b] != c:
-                        return False
-                elif s[c] >= 0:
-                    if s[c] != b:
-                        return False
-                else:
-                    s[b] = c
-                    s[c] = b
-                    changed = True
+                continue
+
+            if sp >= 0:
+                start, other = sp, c
             elif sc >= 0:
-                # 核心置换是对合，因此反推同样用 E
-                a = _apply(m, sc)
-                if s[a] >= 0:
-                    if s[a] != p:
-                        return False
-                elif s[p] >= 0:
-                    if s[p] != a:
-                        return False
-                else:
-                    s[a] = p
-                    s[p] = a
-                    changed = True
+                start, other = sc, p
+            else:
+                continue
+
+            x = f2[start]
+            x = f1[x]
+            x = f0[x]
+            x = refl[x]
+            x = b0[x]
+            x = b1[x]
+            x = b2[x]
+
+            # 核心置换是对合，正向与反推使用同一组映射
+            if s[x] >= 0:
+                if s[x] != other:
+                    return False
+                continue
+            if s[other] >= 0:
+                if s[other] != x:
+                    return False
+                continue
+
+            s[x] = other
+            s[other] = x
+            changed = True
+
         if not changed:
             return True
 
