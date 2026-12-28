@@ -125,9 +125,16 @@ input[type=range] { padding:0; border:0; background:transparent; accent-color:#e
   body.lit main { position:static; width:auto; border:0; padding:14px 14px 24px; } #tabs { top:0; margin:0 -14px 14px; padding:8px 14px; } body.lit .settings { display:none; } body.lit[data-open=key] .settings { display:block; }
 }
 @media(max-width:480px) { .head-tools { align-items:flex-start; } body.lit main > header { flex-direction:row; } body.lit .panel { padding:0; } #play { min-width:0; } }
+
+/* 嵌入模式：只保留 3D 舞台，页面自带的侧栏与页签交给外层 Vue 面板接管 */
+html.embed body main, html.embed #views, html.embed #hud, html.embed .lz-launch, html.embed .lz-box { display: none !important; }
+html.embed body.lit #stage { right: 0; }
+html.embed body:not(.lit) #stage { display: none !important; }
+html.embed body:not(.lit)::after { content: "此浏览器无法渲染 3D 场景"; position: fixed; inset: 0; display: grid; place-items: center; background: #0b0d10; color: #d8cbb2; font: 15px/1.7 system-ui, "Microsoft YaHei", sans-serif; }
 </style>
 </head>
 <body>
+<script>if (new URLSearchParams(location.search).get('embed') === '1') document.documentElement.classList.add('embed');</script>
 <section id="stage" aria-label="3D 密码机">
   <canvas id="view" tabindex="0" aria-label="橡木箱里的一台密码机。可以按字母键打字，拖动鼠标环视。所有操作在面板里也能完成。"></canvas>
   <div id="tags" aria-hidden="true"></div>
@@ -1328,6 +1335,17 @@ function start() {
   showButtons(); requestAnimationFrame((t) => { lastT = t; frame(t); });
 }
 window.__enigma = { S, Lit, Cam, LOOK, OPEN, VIEWS, PLACES, SPOT, Sound, goView, setOpen, settle, show, press, play, stop, step, startFollow, goStation, endFollow, advance, setLook, changed, pick, linkText, savePicture, openTab, clickPlug, turnWheel, buildPath, surprise, syncControls };
+/* 供外层 Vue 页面（密码机页）调用的最小嵌入接口 */
+window.__enigmaEmbed = {
+  apply(config) { applySettings(config); convert(); return this.state(); },
+  message(text) { $("input").value = text; $("mode").value = "natural"; convert(); return this.state(); },
+  state() {
+    const windows = [...document.querySelectorAll("#rotors .window")].map((e) => e.textContent);
+    return { text: S.text, out: S.out, k: S.k, windows, error: S.bad || "", config: readSettings() };
+  },
+  config: () => readSettings(),
+  show, press, step, play, stop, goView, openTab, setLook,
+};
 start();
 })();
 </script>
