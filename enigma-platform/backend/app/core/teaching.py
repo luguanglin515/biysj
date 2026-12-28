@@ -65,6 +65,100 @@ def reflector_pairs(reflector: str) -> List[Dict[str, str]]:
     return pairs
 
 
+def _fixed_points(rotors, positions, rings, reflector, plug, reflected=True) -> List[str]:
+    """在给定配置下，逐个字母加密，找出被加密成自身的字母。
+
+    每测一个字母都用一台全新的机器，保证起始位置一致。
+    """
+    from .machine import Enigma  # 延迟导入，避免与 machine 形成循环依赖
+
+    fixed = []
+    for ch in ALPHABET:
+        m = Enigma(rotors, positions, rings, reflector, plug or None)
+        out, _, _ = m.encrypt_char(ch, trace=False, reflector=reflected)
+        if out == ch:
+            fixed.append(ch)
+    return fixed
+
+
+def reflector_compare(
+    text: str = "THE WEATHER IS FINE",
+    rotors=("I", "II", "III"),
+    positions=("A", "A", "A"),
+    rings=("A", "A", "A"),
+    plugboard: str = "",
+    reflectors=("A", "B", "C"),
+) -> Dict[str, object]:
+    """实验五：反射器开关与型号对照。
+
+    对 A / B / C 三种反射器分别加密同一段明文，并额外给出「关闭反射器」的
+    单向结果：信号不折返、不走逆映射，因此同一套配置无法再解回明文。
+    """
+    from .machine import Enigma, parse_plugboard
+
+    plug = parse_plugboard(plugboard) if plugboard else {}
+    plain = "".join(c for c in text.upper() if "A" <= c <= "Z")
+
+    rows: List[Dict[str, object]] = []
+    for name in reflectors:
+        m = Enigma(rotors, positions, rings, name, plug or None)
+        cipher, _ = m.process(text)
+        back = Enigma(rotors, positions, rings, name, plug or None)
+        recovered, _ = back.process(cipher)
+        rows.append(
+            {
+                "name": name,
+                "label": f"反射器 {name}",
+                "reflector": True,
+                "ciphertext": cipher,
+                "recovered": recovered,
+                "self_decrypt": recovered == plain,
+                "fixed_points": _fixed_points(rotors, positions, rings, name, plug),
+            }
+        )
+
+    # 关闭反射器：同样先步进，但只走正向的插线板 → 转子 → 灯板
+    m = Enigma(rotors, positions, rings, reflectors[0], plug or None)
+    no_ref_cipher, _ = m.process(text, reflector=False)
+    back = Enigma(rotors, positions, rings, reflectors[0], plug or None)
+    no_ref_back, _ = back.process(no_ref_cipher, reflector=False)
+    rows.append(
+        {
+            "name": "无",
+            "label": "关闭反射器（单向）",
+            "reflector": False,
+            "ciphertext": no_ref_cipher,
+            "recovered": no_ref_back,
+            "self_decrypt": no_ref_back == plain,
+            "fixed_points": _fixed_points(
+                rotors, positions, rings, reflectors[0], plug, reflected=False
+            ),
+        }
+    )
+
+    # 两两比较密文差异，量化「换一枚反射器会改掉多少字母」
+    comparisons = []
+    for i in range(len(rows)):
+        for j in range(i + 1, len(rows)):
+            a, b = rows[i]["ciphertext"], rows[j]["ciphertext"]
+            diff = sum(1 for x, y in zip(a, b) if x != y) + abs(len(a) - len(b))
+            comparisons.append(
+                {
+                    "left": rows[i]["label"],
+                    "right": rows[j]["label"],
+                    "diff": diff,
+                    "total": max(len(a), len(b)),
+                }
+            )
+
+    return {
+        "plaintext": plain,
+        "plugboard": plugboard.upper(),
+        "rows": rows,
+        "comparisons": comparisons,
+    }
+
+
 def available_rotors() -> List[Dict[str, object]]:
     return [
         {

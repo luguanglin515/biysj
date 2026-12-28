@@ -51,6 +51,7 @@ export const api = {
   rotorMap: (rotor, position, ring) =>
     http.post('/teaching/rotor-map', { rotor, position, ring }),
   reflectorPairs: (name) => http.post('/teaching/reflector-pairs', { name }),
+  reflectorCompare: (payload) => http.post('/teaching/reflector-compare', payload),
 
   // 挑战与成就
   challenges: () => http.get('/challenges'),

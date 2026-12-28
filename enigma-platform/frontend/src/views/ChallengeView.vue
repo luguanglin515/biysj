@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 import api from '../api'
 import { useEnigmaStore } from '../stores/enigma'
 
@@ -12,6 +12,8 @@ const answers = ref({})
 const feedback = ref({})
 const startedAt = ref({})
 const loading = ref(true)
+const now = ref(Date.now())
+let ticker = null
 
 async function load() {
   loading.value = true
@@ -36,6 +38,37 @@ async function load() {
 function open(id) {
   active.value = active.value === id ? null : id
   if (!startedAt.value[id]) startedAt.value[id] = Date.now()
+}
+
+// ---------- Time Trial 计时 ----------
+function fmtMs(ms) {
+  if (!ms || ms < 0) return '00:00.0'
+  const total = ms / 1000
+  const m = Math.floor(total / 60)
+  const s = (total % 60).toFixed(1)
+  return `${String(m).padStart(2, '0')}:${s.padStart(4, '0')}`
+}
+
+function elapsedOf(id) {
+  const fb = feedback.value[id]
+  if (fb?.correct) return fb.elapsed_ms // 已通过：冻结在提交时的用时
+  const st = startedAt.value[id]
+  return st ? now.value - st : 0
+}
+
+function pct(ch) {
+  return Math.min(100, Math.round((elapsedOf(ch.id) / ch.target_ms) * 100))
+}
+
+function trialState(ch) {
+  const t = elapsedOf(ch.id)
+  if (!t) return ''
+  return t <= ch.target_ms ? 'ok' : 'over'
+}
+
+function resetTimer(id) {
+  startedAt.value[id] = Date.now()
+  now.value = Date.now()
 }
 
 async function submit(ch) {
@@ -68,7 +101,16 @@ const solvedMap = computed(() => {
 
 const unlockedCount = computed(() => achievements.value.filter((a) => a.unlocked).length)
 
-onMounted(load)
+onMounted(() => {
+  load()
+  ticker = setInterval(() => {
+    now.value = Date.now()
+  }, 100)
+})
+
+onUnmounted(() => {
+  if (ticker) clearInterval(ticker)
+})
 </script>
 
 <template>
@@ -118,6 +160,20 @@ onMounted(load)
             <div class="note info" style="margin: 12px 0">
               <strong>提示</strong>
               <p style="margin: 4px 0 0">{{ ch.hint }}</p>
+            </div>
+
+            <div class="trial" :class="trialState(ch)">
+              <div class="trial-head">
+                <span class="trial-label">TIME TRIAL</span>
+                <span class="trial-clock mono">{{ fmtMs(elapsedOf(ch.id)) }}</span>
+                <span class="trial-target mono">目标 {{ fmtMs(ch.target_ms) }}</span>
+                <button class="ghost sm" @click.stop="resetTimer(ch.id)">重新计时</button>
+              </div>
+              <div class="trial-bar"><i :style="{ width: pct(ch) + '%' }"></i></div>
+              <div v-if="feedback[ch.id]?.tier" class="trial-result">
+                本次用时 {{ fmtMs(feedback[ch.id].elapsed_ms) }} ·
+                <b :class="'tier-' + feedback[ch.id].tier">{{ feedback[ch.id].tier }}牌</b>
+              </div>
             </div>
 
             <div class="row">
@@ -171,13 +227,20 @@ onMounted(load)
         </div>
 
         <div class="card">
-          <div class="card-title">通关记录</div>
+          <div class="card-title">通关记录 · 最佳用时</div>
           <div v-for="it in progress.items" :key="it.id" class="rec">
             <span class="rec-name">{{ it.title }}</span>
             <span class="rec-state" :class="{ ok: it.solved }">
-              {{ it.solved ? `${(it.best_ms / 1000).toFixed(1)}s` : '未通过' }}
+              <template v-if="it.solved">
+                {{ fmtMs(it.best_ms) }}
+                <b v-if="it.best_tier" :class="'tier-' + it.best_tier">{{ it.best_tier }}</b>
+              </template>
+              <template v-else>目标 {{ fmtMs(it.target_ms) }}</template>
             </span>
           </div>
+          <p class="trial-rule">
+            目标用时内完成为金牌，两倍以内银牌，其余铜牌；任意一关 60 秒内通过可解锁「疾风破译」。
+          </p>
         </div>
       </div>
     </div>
@@ -411,5 +474,100 @@ onMounted(load)
 
 .rec-state.ok {
   color: var(--ok);
+}
+
+/* ---------- Time Trial ---------- */
+.trial {
+  margin: 4px 0 14px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #0f1418;
+  border: 1px solid var(--line-soft);
+}
+
+.trial.ok {
+  border-color: rgba(74, 222, 128, 0.35);
+}
+
+.trial.over {
+  border-color: rgba(248, 113, 113, 0.4);
+}
+
+.trial-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.trial-label {
+  font-size: 10px;
+  letter-spacing: 1.6px;
+  color: var(--text-faint);
+}
+
+.trial-clock {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--amber);
+  font-variant-numeric: tabular-nums;
+}
+
+.trial.over .trial-clock {
+  color: #f87171;
+}
+
+.trial-target {
+  font-size: 11.5px;
+  color: var(--text-faint);
+  margin-left: auto;
+}
+
+.trial-bar {
+  margin-top: 8px;
+  height: 4px;
+  border-radius: 3px;
+  background: #232c34;
+  overflow: hidden;
+}
+
+.trial-bar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--brass), var(--amber));
+  transition: width 0.12s linear;
+}
+
+.trial.over .trial-bar i {
+  background: linear-gradient(90deg, #b91c1c, #f87171);
+}
+
+.trial-result {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.tier-金 {
+  color: #f0c860;
+}
+
+.tier-银 {
+  color: #b9c8d4;
+}
+
+.tier-铜 {
+  color: #c08a5e;
+}
+
+.trial-rule {
+  margin: 10px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--line-soft);
+  font-size: 11px;
+  color: var(--text-faint);
+  line-height: 1.8;
 }
 </style>

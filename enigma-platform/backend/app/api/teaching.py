@@ -10,6 +10,7 @@ from ..core.teaching import (
     caesar_encrypt,
     fixed_rotor_map,
     frequency,
+    reflector_compare,
     reflector_pairs,
 )
 
@@ -34,6 +35,14 @@ class RotorMapRequest(BaseModel):
 
 class ReflectorRequest(BaseModel):
     name: str = "B"
+
+
+class ReflectorCompareRequest(BaseModel):
+    text: str = "THE WEATHER IS FINE"
+    rotors: list[str] = Field(default_factory=lambda: ["I", "II", "III"])
+    positions: list[str] = Field(default_factory=lambda: ["A", "A", "A"])
+    rings: list[str] = Field(default_factory=lambda: ["A", "A", "A"])
+    plugboard: str = ""
 
 
 @router.post("/caesar")
@@ -66,3 +75,20 @@ def reflector(req: ReflectorRequest):
         return {"name": req.name.upper(), "pairs": reflector_pairs(req.name.upper())}
     except KeyError:
         raise HTTPException(status_code=400, detail="未知反射器")
+
+
+@router.post("/reflector-compare")
+def reflector_compare_api(req: ReflectorCompareRequest):
+    """实验五：同一明文在反射器 A / B / C 与「关闭反射器」下的结果对照。"""
+    try:
+        return reflector_compare(
+            text=req.text,
+            rotors=tuple(req.rotors),
+            positions=tuple(p.upper() for p in req.positions),
+            rings=tuple(r.upper() for r in req.rings),
+            plugboard=req.plugboard,
+        )
+    except KeyError:
+        raise HTTPException(status_code=400, detail="未知反射器")
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))

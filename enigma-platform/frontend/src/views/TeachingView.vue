@@ -33,8 +33,8 @@ const experiments = [
   },
   {
     id: 'reflector', n: '05', title: '反射器', sub: '信号为什么一定会折返',
-    goal: '验证反射器带来的两个后果：信号折返、以及不存在固定点。',
-    steps: ['选反射器 B，查看 13 组配对', '用 A–Z 全部 26 个字母各加密一次', '统计有多少个字母加密成了自己', '换反射器 C 再重复一次'],
+    goal: '验证反射器带来的两个后果：信号折返、以及不存在固定点；并对照「关闭反射器」的后果。',
+    steps: ['选反射器 B，查看 13 组配对', '用 A–Z 全部 26 个字母各加密一次', '统计有多少个字母加密成了自己', '换反射器 C 再重复一次', '在「反射器开关对照」里依次看 A / B / C 与关闭反射器，比较密文与回解结果'],
     think: '如果去掉反射器，加密和解密还能用同一套配置吗？',
   },
   {
@@ -136,6 +136,29 @@ async function runMulti() {
 const reflectorPick = ref('B')
 const reflectorPairs = ref([])
 const reflectCompare = ref(null)
+
+// 反射器开关对照：A / B / C 与关闭反射器
+const refText = ref('THE WEATHER IS FINE')
+const refPlug = ref('')
+const refRows = ref(null)
+const refBusy = ref(false)
+const noRefRow = computed(
+  () => (refRows.value?.rows || []).find((r) => r.name === '无') || null,
+)
+
+async function runReflectorSwitch() {
+  refBusy.value = true
+  try {
+    refRows.value = await api.reflectorCompare({
+      text: refText.value,
+      plugboard: refPlug.value,
+    })
+  } catch (e) {
+    store.notify(e.message, 'error')
+  } finally {
+    refBusy.value = false
+  }
+}
 
 async function runReflector() {
   const r = await api.reflectorPairs(reflectorPick.value)
@@ -271,11 +294,16 @@ function snapshot() {
       }
     case 'reflector': {
       const same = (reflectCompare.value || []).filter((p) => p.same).map((p) => p.in)
+      const off = noRefRow.value
       return {
-        params: { 反射器: reflectorPick.value },
+        params: { 反射器: reflectorPick.value, 对照明文: refText.value, 插线: refPlug.value || '无' },
         result: {
           配对数: reflectorPairs.value.length,
           固定点: same.length ? same.join(' ') : '无',
+          对照: (refRows.value?.rows || [])
+            .map((r) => `${r.label}→${r.ciphertext.slice(0, 24)}`)
+            .join(' | '),
+          关闭反射器回解: off ? (off.self_decrypt ? '回到明文' : '解不回明文') : '未运行',
         },
       }
     }
@@ -396,6 +424,7 @@ onMounted(() => {
   runStepExp()
   runMulti()
   runReflector()
+  runReflectorSwitch()
   runPlugCompare()
   runKeyspace()
   loadRecords()
@@ -406,7 +435,10 @@ watch(current, (v) => {
   if (v === 'rotor') runRotorMap()
   if (v === 'step') runStepExp()
   if (v === 'multi') runMulti()
-  if (v === 'reflector') runReflector()
+  if (v === 'reflector') {
+    runReflector()
+    runReflectorSwitch()
+  }
   if (v === 'plug') runPlugCompare()
   if (v === 'keyspace') runKeyspace()
   loadRecords()
@@ -660,6 +692,54 @@ watch(current, (v) => {
               <strong>两条重要推论</strong>
               <p style="margin: 8px 0 0">1. 没有任何字母会被加密成它自己，这在后来成了破译者的突破口。</p>
               <p style="margin: 8px 0 0">2. 加密与解密是同一个操作：用同一套配置再输一遍密文，就回到明文。</p>
+            </div>
+          </div>
+
+          <div class="switch-box">
+            <div class="card-title">反射器开关对照 · 同一明文四种配置</div>
+            <div class="row" style="margin: 12px 0">
+              <label class="field" style="flex: 1">
+                <span>明文</span>
+                <input v-model="refText" type="text" />
+              </label>
+              <label class="field" style="width: 140px">
+                <span>插线（可空）</span>
+                <input v-model="refPlug" type="text" />
+              </label>
+              <button class="primary" :disabled="refBusy" @click="runReflectorSwitch">
+                {{ refBusy ? '计算中…' : '对照' }}
+              </button>
+            </div>
+
+            <table class="data" v-if="refRows">
+              <thead>
+                <tr><th>配置</th><th>密文</th><th>同配置再输一遍</th><th>固定点</th></tr>
+              </thead>
+              <tbody>
+                <tr v-for="r in refRows.rows" :key="r.name">
+                  <td>{{ r.label }}</td>
+                  <td class="mono" style="letter-spacing: 1px">{{ r.ciphertext }}</td>
+                  <td :class="{ out: r.self_decrypt }">{{ r.self_decrypt ? '回到明文' : '解不回明文' }}</td>
+                  <td class="mono">{{ r.fixed_points.length ? r.fixed_points.join(' ') : '无' }}</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <p v-if="refRows" class="diff-line">
+              密文差异（不同位数 / 总长度）：{{ refRows.comparisons.map((c) => `${c.left} ↔ ${c.right} ${c.diff}/${c.total}`).join('　') }}
+            </p>
+
+            <div class="note warn" v-if="refRows" style="margin-top: 10px">
+              <strong>结论</strong>
+              <p style="margin: 6px 0 0">
+                关闭反射器后，信号只从插线板穿过转子直达灯板，不再折返，因此同一套设置解不回明文，
+                「字母不会加密成自身」这条铁律也失效：
+                <template v-if="noRefRow && noRefRow.fixed_points.length">
+                  单向路径下出现了 {{ noRefRow.fixed_points.length }} 个固定点（{{ noRefRow.fixed_points.join(' ') }}）。
+                </template>
+                <template v-else>本例的单向路径恰好没有固定点，换一段明文或换环设置通常就会出现。</template>
+                这正是反射器既是「缺陷」又是「必需品」的原因。
+              </p>
             </div>
           </div>
         </div>
@@ -1098,6 +1178,19 @@ watch(current, (v) => {
   display: flex;
   flex-wrap: wrap;
   gap: 7px;
+}
+
+.switch-box {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.diff-line {
+  margin: 10px 0 0;
+  font-size: 11.5px;
+  color: var(--text-faint);
+  line-height: 1.9;
 }
 
 .pair {

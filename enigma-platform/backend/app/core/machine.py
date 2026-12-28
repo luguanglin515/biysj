@@ -301,10 +301,13 @@ class Enigma:
     # ------------------------------------------------------------------
     # 加密
     # ------------------------------------------------------------------
-    def encrypt_char(self, ch: str, trace: bool = True):
+    def encrypt_char(self, ch: str, trace: bool = True, reflector: bool = True):
         """加密单个字符。
 
         返回 (输出字母, 路径步骤列表, 步进信息)。非字母字符原样透传，不步进。
+
+        reflector=False 时跳过反射器与回程，只保留「插线板 → 转子（正向）→ 灯板」。
+        这不是恩尼格玛的真实工作方式，仅用于实验五「有/无反射器」对照教学。
         """
         idx = _to_index(ch)
         if idx < 0:
@@ -338,36 +341,49 @@ class Enigma:
             cur = nxt
 
         # 3. 反射器
-        reflected = self.reflector_wiring[cur]
-        if trace:
-            path.append(
-                SignalStep(
-                    "reflector",
-                    f"反射器 {self.reflector_name}",
-                    None,
-                    "reflect",
-                    _to_char(cur),
-                    _to_char(reflected),
-                )
-            )
-        cur = reflected
-
-        # 4. 三个转子自左向右（逆映射）
-        for i in range(len(self.rotors)):
-            rotor = self.rotors[i]
-            nxt = rotor.backward(cur)
+        if reflector:
+            reflected = self.reflector_wiring[cur]
             if trace:
                 path.append(
                     SignalStep(
-                        "rotor",
-                        f"转子 {rotor.name}",
-                        self.slot_names[i],
-                        "backward",
+                        "reflector",
+                        f"反射器 {self.reflector_name}",
+                        None,
+                        "reflect",
                         _to_char(cur),
-                        _to_char(nxt),
+                        _to_char(reflected),
                     )
                 )
-            cur = nxt
+            cur = reflected
+
+            # 4. 三个转子自左向右（逆映射）
+            for i in range(len(self.rotors)):
+                rotor = self.rotors[i]
+                nxt = rotor.backward(cur)
+                if trace:
+                    path.append(
+                        SignalStep(
+                            "rotor",
+                            f"转子 {rotor.name}",
+                            self.slot_names[i],
+                            "backward",
+                            _to_char(cur),
+                            _to_char(nxt),
+                        )
+                    )
+                cur = nxt
+        elif trace:
+            # 无反射器：信号不折返，也不经过逆映射
+            path.append(
+                SignalStep(
+                    "no-reflector",
+                    "无反射器（信号不折返）",
+                    None,
+                    "pass",
+                    _to_char(cur),
+                    _to_char(cur),
+                )
+            )
 
         # 5. 插线板（第 2 次：灯板侧）
         out = self.plugboard.get(cur, cur)
@@ -381,7 +397,7 @@ class Enigma:
 
         return _to_char(out), path, step_info
 
-    def process(self, text: str, trace: bool = False):
+    def process(self, text: str, trace: bool = False, reflector: bool = True):
         """连续加密一段文本，只保留字母，返回密文与逐字符明细。"""
         result_chars: List[str] = []
         details: List[Dict[str, object]] = []
@@ -389,7 +405,7 @@ class Enigma:
         for ch in text:
             if _to_index(ch) < 0:
                 continue
-            out, path, step = self.encrypt_char(ch, trace=trace)
+            out, path, step = self.encrypt_char(ch, trace=trace, reflector=reflector)
             result_chars.append(out)
             if trace:
                 details.append(

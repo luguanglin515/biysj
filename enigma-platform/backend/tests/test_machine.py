@@ -48,6 +48,20 @@ class TestEngine:
         plain, _ = m2.process(cipher)
         assert plain == "HELLOWORLD"
 
+    def test_no_reflector_is_one_way(self):
+        """关闭反射器后只剩单向路径：7 段信号，且同配置解不回明文"""
+        m = Enigma(("I", "II", "III"), "AAA", "AAA", "B")
+        out, path, _ = m.encrypt_char("H", trace=True, reflector=False)
+        assert len(path) == 7  # 插线板 + 3 段正向转子 + 直通 + 插线板 + 灯板
+        assert all(p.module != "reflector" for p in path)
+        assert any(p.module == "no-reflector" for p in path)
+
+        m2 = Enigma(("I", "II", "III"), "AAA", "AAA", "B")
+        cipher, _ = m2.process("THEWEATHERISFINE")
+        m3 = Enigma(("I", "II", "III"), "AAA", "AAA", "B")
+        back, _ = m3.process(cipher, reflector=False)
+        assert back != "THEWEATHERISFINE"
+
     def test_single_step(self):
         """右转子 III 的缺口是 V：第 22 次按键应带动中转子"""
         m = Enigma(("I", "II", "III"), "AAA", "AAA", "B")

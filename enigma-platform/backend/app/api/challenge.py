@@ -16,6 +16,9 @@ router = APIRouter(prefix="/api", tags=["challenge"])
 # ----------------------------------------------------------------------
 # 挑战定义
 # ----------------------------------------------------------------------
+# Time Trial：每关给出目标用时，达标即金牌，两倍以内银牌，其余铜牌
+SPEED_ACHIEVEMENT_MS = 60_000
+
 _PLAIN_1 = (
     "THE WEATHER REPORT FOR TODAY SHOWS HEAVY RAIN OVER THE NORTHERN SECTIONS "
     "AND A STRONG WIND FROM THE WEST"
@@ -55,6 +58,7 @@ CHALLENGES: List[Dict] = [
         "answer_type": "positions",
         "plaintext": _PLAIN_1,
         "hint": "只有 26³ = 17576 种起始位置，交给暴力搜索即可。评分最高的候选就是答案。",
+        "target_ms": 120_000,
     },
     {
         "id": "c2",
@@ -74,6 +78,7 @@ CHALLENGES: List[Dict] = [
         "plaintext": _PLAIN_2,
         "crib": "WEATHER",
         "hint": "先用自反性排除不可能的位置：crib 的字母若与密文同位置相同，则该位置直接淘汰。",
+        "target_ms": 180_000,
     },
     {
         "id": "c3",
@@ -92,8 +97,20 @@ CHALLENGES: List[Dict] = [
         "answer_type": "positions",
         "plaintext": _PLAIN_3,
         "hint": "插线板已知时，暴力搜索 17576 个位置后看 n-gram 得分。注意密文越长，评分越可靠。",
+        "target_ms": 240_000,
     },
 ]
+
+
+def _tier(elapsed_ms: int, target_ms: int):
+    """按用时给出奖牌等级；未计时（0）视为未评级。"""
+    if elapsed_ms <= 0:
+        return None
+    if elapsed_ms <= target_ms:
+        return "金"
+    if elapsed_ms <= target_ms * 2:
+        return "银"
+    return "铜"
 
 
 class VerifyRequest(BaseModel):
@@ -120,6 +137,7 @@ def list_challenges():
             "answer_type": c["answer_type"],
             "hint": c["hint"],
             "crib": c.get("crib"),
+            "target_ms": c["target_ms"],
         }
         for c in CHALLENGES
     ]
@@ -141,6 +159,12 @@ def verify(challenge_id: str, req: VerifyRequest):
         db.bump_stat("challenges_solved")
         if db.unlock_achievement(f"challenge_{challenge_id}"):
             unlocked.append(f"challenge_{challenge_id}")
+        # Time Trial：60 秒内通关任一关
+        if 0 < req.elapsed_ms <= SPEED_ACHIEVEMENT_MS:
+            if db.unlock_achievement("speed_run"):
+                unlocked.append("speed_run")
+
+    summary = {row["challenge_id"]: row for row in db.challenge_summary()}
 
     return {
         "correct": ok,
@@ -148,6 +172,10 @@ def verify(challenge_id: str, req: VerifyRequest):
         "plaintext": ch["plaintext"] if ok else None,
         "explanation": ch.get("hint"),
         "unlocked": unlocked,
+        "elapsed_ms": req.elapsed_ms,
+        "target_ms": ch["target_ms"],
+        "tier": _tier(req.elapsed_ms, ch["target_ms"]) if ok else None,
+        "best_ms": summary.get(challenge_id, {}).get("best_ms"),
     }
 
 
@@ -164,6 +192,8 @@ def progress():
                 "solved": bool(row.get("solved")),
                 "attempts": row.get("attempts", 0),
                 "best_ms": row.get("best_ms"),
+                "target_ms": c["target_ms"],
+                "best_tier": _tier(row.get("best_ms") or 0, c["target_ms"]),
             }
         )
     total = len(CHALLENGES)
@@ -185,6 +215,7 @@ ACHIEVEMENTS = {
     "challenge_c1": ("初露锋芒", "通过第一关：未知起始位置"),
     "challenge_c2": ("情报专家", "通过第二关：已知明文片段"),
     "challenge_c3": ("密码破译员", "通过第三关：只有密文"),
+    "speed_run": ("疾风破译", "60 秒内通过任意一关（Time Trial）"),
 }
 
 

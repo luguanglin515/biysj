@@ -6,16 +6,6 @@ import api from './api'
 
 const store = useEnigmaStore()
 const route = useRoute()
-const nav = [
-  { to: '/', label: '总览' },
-  { to: '/simulator', label: '密码机' },
-  { to: '/m4', label: '四转子' },
-  { to: '/teardown', label: '拆解' },
-  { to: '/teaching', label: '实验' },
-  { to: '/analysis', label: '破解' },
-  { to: '/challenge', label: '挑战' },
-  { to: '/survey', label: '调查' },
-]
 
 const ready = ref(false)
 const failed = ref(false)
@@ -35,7 +25,7 @@ onMounted(async () => {
 
 <template>
   <div class="shell">
-    <header class="topbar">
+    <header v-if="route.path !== '/'" class="topbar">
       <div class="brand">
         <span class="brand-mark">E</span>
         <div class="brand-text">
@@ -43,28 +33,17 @@ onMounted(async () => {
           <span>Enigma Virtual Lab</span>
         </div>
       </div>
-      <nav class="nav">
-        <RouterLink
-          v-for="item in nav"
-          :key="item.to"
-          :to="item.to"
-          class="nav-link"
-          :class="{ active: route.path === item.to }"
-        >
-          {{ item.label }}
-        </RouterLink>
-      </nav>
     </header>
 
     <main>
-      <div v-if="failed" class="page">
+      <div v-if="failed && route.path !== '/'" class="page">
         <div class="card">
           <h2>无法连接后端服务</h2>
           <p>请先在 <code>backend</code> 目录下启动服务：</p>
           <pre class="cmd">uvicorn app.main:app --reload --port 8000</pre>
         </div>
       </div>
-      <router-view v-else-if="ready" />
+      <router-view v-else-if="ready || route.path === '/'" />
     </main>
 
     <Transition name="toast">

@@ -344,3 +344,81 @@ class TestPersistence:
         client.post("/api/stats/reset")
         body = client.get("/api/stats").json()
         assert body["stats"]["messages_encrypted"] == 0
+
+
+# ----------------------------------------------------------------------
+# 新增模块：实验五反射器开关对照 / 挑战模式 Time Trial
+# ----------------------------------------------------------------------
+class TestNewModules:
+    def test_reflector_compare_switch(self, client):
+        body = client.post(
+            "/api/teaching/reflector-compare",
+            json={"text": "THE WEATHER IS FINE", "plugboard": ""},
+        ).json()
+
+        rows = {r["name"]: r for r in body["rows"]}
+        assert set(rows) == {"A", "B", "C", "无"}
+        # 有反射器：同配置可解回明文，且没有固定点
+        for name in ("A", "B", "C"):
+            assert rows[name]["self_decrypt"] is True
+            assert rows[name]["fixed_points"] == []
+            assert rows[name]["recovered"] == body["plaintext"]
+        # 关闭反射器：单向，解不回明文
+        assert rows["无"]["self_decrypt"] is False
+        assert rows["无"]["ciphertext"] != rows["B"]["ciphertext"]
+        # 四种配置两两比较，共 6 组
+        assert len(body["comparisons"]) == 6
+        assert all(c["total"] == len(body["plaintext"]) for c in body["comparisons"])
+
+    def test_reflector_compare_off_may_break_fixed_point_rule(self, client):
+        """关闭反射器后「字母不会加密成自身」不再是普遍规律：至少存在一组配置会出现固定点。"""
+        found = False
+        for pos in ("AAA", "BBB", "XYZ", "QWE", "MNO"):
+            body = client.post(
+                "/api/teaching/reflector-compare",
+                json={
+                    "text": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+                    "positions": list(pos),
+                },
+            ).json()
+            off = next(r for r in body["rows"] if r["name"] == "无")
+            if off["fixed_points"]:
+                found = True
+                break
+        assert found is True
+
+    def test_reflector_compare_rejects_bad_config(self, client):
+        resp = client.post(
+            "/api/teaching/reflector-compare",
+            json={"text": "ABC", "positions": ["A", "A"]},
+        )
+        assert resp.status_code == 400
+
+    def test_time_trial_fast_solve(self, client):
+        body = client.post(
+            "/api/challenges/c1/verify", json={"answer": "XQK", "elapsed_ms": 30000}
+        ).json()
+        assert body["correct"] is True
+        assert body["tier"] == "金"
+        assert body["target_ms"] == 120000
+        assert "challenge_c1" in body["unlocked"]
+        assert "speed_run" in body["unlocked"]
+        assert body["best_ms"] == 30000
+
+        prog = {i["id"]: i for i in client.get("/api/challenges/progress").json()["items"]}
+        assert prog["c1"]["best_ms"] == 30000
+        assert prog["c1"]["best_tier"] == "金"
+
+    def test_time_trial_slow_solve_gets_bronze(self, client):
+        body = client.post(
+            "/api/challenges/c1/verify", json={"answer": "XQK", "elapsed_ms": 400000}
+        ).json()
+        assert body["tier"] == "铜"
+        assert "speed_run" not in body["unlocked"]
+
+    def test_time_trial_best_keeps_fastest(self, client):
+        client.post("/api/challenges/c2/verify", json={"answer": "BNR", "elapsed_ms": 90000})
+        client.post("/api/challenges/c2/verify", json={"answer": "BNR", "elapsed_ms": 200000})
+        prog = {i["id"]: i for i in client.get("/api/challenges/progress").json()["items"]}
+        assert prog["c2"]["best_ms"] == 90000
+        assert prog["c2"]["best_tier"] == "金"
