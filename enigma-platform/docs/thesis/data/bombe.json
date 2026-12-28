@@ -1,0 +1,102 @@
+{
+  "plain_len": 70,
+  "cipher_len": 70,
+  "cipher": "JDQLBVKTQNFVQKHPKUGCITCKPVNRLEQPLMJSUIIBNMKJDPFIHTBTLPRQXPDPBEJDEXFOVH",
+  "crib": "ATTACKATDAWN",
+  "crib_offset": 35,
+  "menu": {
+    "length": 12,
+    "edges": 12,
+    "clashes": 0,
+    "viable": true,
+    "components": [
+      "BC",
+      "ADFIJKMNSTU",
+      "PW"
+    ]
+  },
+  "sweeps": [
+    {
+      "crib": "12 字母",
+      "crib_text": "ATTACKATDAWN",
+      "scanned": 17576,
+      "contradictions": 17566,
+      "eliminated_pct": 99.9,
+      "candidate_count": 10,
+      "top_positions": "XQK",
+      "top_plug_pairs": [
+        "AM",
+        "FI",
+        "NV",
+        "PS",
+        "TU",
+        "WZ"
+      ],
+      "top_is_truth": true,
+      "elapsed_s": 0.69
+    },
+    {
+      "crib": "8 字母",
+      "crib_text": "ATTACKAT",
+      "scanned": 17576,
+      "contradictions": 11793,
+      "eliminated_pct": 67.1,
+      "candidate_count": 20,
+      "top_positions": "XQK",
+      "top_plug_pairs": [
+        "AM",
+        "FI",
+        "NV",
+        "PS",
+        "TU"
+      ],
+      "top_is_truth": true,
+      "elapsed_s": 2.77
+    },
+    {
+      "crib": "5 字母",
+      "crib_text": "ATTAC",
+      "scanned": 17576,
+      "contradictions": 0,
+      "eliminated_pct": 0.0,
+      "candidate_count": 20,
+      "top_positions": "UGK",
+      "top_plug_pairs": [
+        "AB",
+        "CO",
+        "HU",
+        "IJ",
+        "KS",
+        "QT"
+      ],
+      "top_is_truth": false,
+      "elapsed_s": 6.64
+    }
+  ],
+  "m4": {
+    "rotors": [
+      "Beta",
+      "I",
+      "II",
+      "III"
+    ],
+    "reflector": "B-Thin",
+    "plain": "AAAAA",
+    "cipher": "BDZGO",
+    "trace_steps": 12,
+    "trace_layers": [
+      "plugboard",
+      "rotor",
+      "rotor",
+      "rotor",
+      "rotor",
+      "reflector",
+      "rotor",
+      "rotor",
+      "rotor",
+      "rotor",
+      "plugboard",
+      "lampboard"
+    ]
+  }
+}

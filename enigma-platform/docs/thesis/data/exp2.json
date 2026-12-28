@@ -1,0 +1,35 @@
+{
+  "total_keys": 17576,
+  "rows": [
+    {
+      "length": 20,
+      "seconds": 0.268,
+      "keys_per_second": 65573,
+      "per_key_us": 15.3
+    },
+    {
+      "length": 50,
+      "seconds": 0.491,
+      "keys_per_second": 35808,
+      "per_key_us": 27.9
+    },
+    {
+      "length": 100,
+      "seconds": 0.827,
+      "keys_per_second": 21245,
+      "per_key_us": 47.1
+    },
+    {
+      "length": 200,
+      "seconds": 1.446,
+      "keys_per_second": 12156,
+      "per_key_us": 82.3
+    },
+    {
+      "length": 300,
+      "seconds": 2.088,
+      "keys_per_second": 8416,
+      "per_key_us": 118.8
+    }
+  ]
+}

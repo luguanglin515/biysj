@@ -1,0 +1,61 @@
+{
+  "ciphertext_length": 60,
+  "rows": [
+    {
+      "crib_len": 5,
+      "total_offsets": 56,
+      "viable": 47,
+      "eliminated": 9,
+      "elimination_ratio": 0.161,
+      "survivor_keys": 1
+    },
+    {
+      "crib_len": 6,
+      "total_offsets": 55,
+      "viable": 44,
+      "eliminated": 11,
+      "elimination_ratio": 0.2,
+      "survivor_keys": 1
+    },
+    {
+      "crib_len": 8,
+      "total_offsets": 53,
+      "viable": 38,
+      "eliminated": 15,
+      "elimination_ratio": 0.283,
+      "survivor_keys": 1
+    },
+    {
+      "crib_len": 10,
+      "total_offsets": 51,
+      "viable": 32,
+      "eliminated": 19,
+      "elimination_ratio": 0.372,
+      "survivor_keys": 1
+    },
+    {
+      "crib_len": 13,
+      "total_offsets": 48,
+      "viable": 28,
+      "eliminated": 20,
+      "elimination_ratio": 0.417,
+      "survivor_keys": 1
+    },
+    {
+      "crib_len": 15,
+      "total_offsets": 46,
+      "viable": 24,
+      "eliminated": 22,
+      "elimination_ratio": 0.478,
+      "survivor_keys": 1
+    },
+    {
+      "crib_len": 20,
+      "total_offsets": 41,
+      "viable": 16,
+      "eliminated": 25,
+      "elimination_ratio": 0.61,
+      "survivor_keys": 1
+    }
+  ]
+}

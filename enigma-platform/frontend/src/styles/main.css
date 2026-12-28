@@ -1,0 +1,373 @@
+:root {
+  --bg: #12161a;
+  --bg-soft: #171d23;
+  --panel: #1b232a;
+  --panel-2: #212b33;
+  --line: #2c3843;
+  --line-soft: #24303a;
+  --text: #dfe7ee;
+  --text-dim: #8d9dab;
+  --text-faint: #5f6f7d;
+  --brass: #d2a24c;
+  --brass-soft: #b98c3e;
+  --amber: #ffc861;
+  --glow: #ffd98a;
+  --ok: #4ade80;
+  --warn: #fbbf24;
+  --bad: #f87171;
+  --blue: #60a5fa;
+  --radius: 10px;
+  --mono: 'JetBrains Mono', 'Cascadia Mono', Consolas, 'Courier New', monospace;
+  --sans: 'Inter', -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-image:
+    radial-gradient(1100px 500px at 12% -10%, rgba(210, 162, 76, 0.09), transparent 60%),
+    radial-gradient(900px 460px at 92% 0%, rgba(96, 165, 250, 0.06), transparent 55%);
+  background-attachment: fixed;
+}
+
+a {
+  color: var(--brass);
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0 0 12px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+h1 {
+  font-size: 22px;
+}
+
+h2 {
+  font-size: 17px;
+}
+
+h3 {
+  font-size: 15px;
+}
+
+p {
+  margin: 0 0 10px;
+  color: var(--text-dim);
+}
+
+code,
+.mono {
+  font-family: var(--mono);
+}
+
+/* ---------- 布局 ---------- */
+.page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 22px 24px 64px;
+}
+
+.grid {
+  display: grid;
+  gap: 16px;
+}
+
+.grid-2 {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid-side {
+  grid-template-columns: 300px minmax(0, 1fr);
+}
+
+.grid-side > * {
+  min-width: 0;
+}
+
+@media (max-width: 980px) {
+  .grid-2,
+  .grid-3,
+  .grid-side {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.spacer {
+  flex: 1;
+}
+
+/* ---------- 卡片 ---------- */
+.card {
+  background: linear-gradient(180deg, var(--panel), var(--bg-soft));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: 0 2px 18px rgba(0, 0, 0, 0.28);
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 14px;
+}
+
+.card-title::before {
+  content: '';
+  width: 3px;
+  height: 14px;
+  background: var(--brass);
+  border-radius: 2px;
+}
+
+/* ---------- 控件 ---------- */
+button {
+  font-family: inherit;
+  font-size: 13px;
+  padding: 8px 16px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  color: var(--text);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.16s ease;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--brass-soft);
+  background: #26313a;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+button.primary {
+  background: linear-gradient(180deg, #d8a94f, #b8893a);
+  border-color: #a87b2f;
+  color: #201607;
+  font-weight: 600;
+}
+
+button.primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #e6b961, #c49545);
+}
+
+button.ghost {
+  background: transparent;
+}
+
+button.danger {
+  border-color: #6b2d2d;
+  color: #f0a5a5;
+}
+
+button.sm {
+  padding: 5px 11px;
+  font-size: 12px;
+}
+
+input:not([type]),
+input[type='text'],
+input[type='number'],
+select,
+textarea {
+  font-family: inherit;
+  font-size: 13px;
+  padding: 8px 11px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: #0f1418;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.16s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--brass-soft);
+}
+
+input[type='range'] {
+  accent-color: var(--brass);
+}
+
+textarea {
+  width: 100%;
+  resize: vertical;
+  font-family: var(--mono);
+  line-height: 1.75;
+}
+
+label.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--text-faint);
+}
+
+/* ---------- 标签 ---------- */
+.tag {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 20px;
+  font-size: 11px;
+  border: 1px solid var(--line);
+  color: var(--text-dim);
+}
+
+.tag.brass {
+  border-color: rgba(210, 162, 76, 0.4);
+  color: var(--brass);
+  background: rgba(210, 162, 76, 0.08);
+}
+
+.tag.ok {
+  border-color: rgba(74, 222, 128, 0.4);
+  color: var(--ok);
+  background: rgba(74, 222, 128, 0.08);
+}
+
+.tag.bad {
+  border-color: rgba(248, 113, 113, 0.4);
+  color: var(--bad);
+  background: rgba(248, 113, 113, 0.08);
+}
+
+/* ---------- 提示 ---------- */
+.note {
+  border-left: 3px solid var(--brass-soft);
+  background: rgba(210, 162, 76, 0.07);
+  padding: 10px 14px;
+  border-radius: 0 7px 7px 0;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+.note.info {
+  border-color: var(--blue);
+  background: rgba(96, 165, 250, 0.07);
+}
+
+.note.warn {
+  border-color: var(--warn);
+  background: rgba(251, 191, 36, 0.07);
+}
+
+.note.bad {
+  border-color: var(--bad);
+  background: rgba(248, 113, 113, 0.07);
+}
+
+/* ---------- 表格 ---------- */
+table.data {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+table.data th,
+table.data td {
+  padding: 7px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+table.data th {
+  color: var(--text-faint);
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.6px;
+}
+
+table.data tr:hover td {
+  background: rgba(255, 255, 255, 0.015);
+}
+
+/* ---------- 滚动条 ---------- */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2f3d49;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3d4f5e;
+}
+
+/* ---------- 动画 ---------- */
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.pulsing {
+  animation: pulse 1.1s ease-in-out infinite;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  animation: fadeUp 0.28s ease both;
+}

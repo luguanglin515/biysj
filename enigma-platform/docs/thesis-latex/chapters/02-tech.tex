@@ -1,0 +1,34 @@
+\chapter{相关技术介绍}
+
+\section{后端技术}
+
+平台核心计算使用 Python 实现。恩尼格玛的一次按键只涉及 26 个整数之间的置换运算，纯 Python 足以支撑每秒数万次的密钥试算，且核心模块可被单元测试直接调用。
+
+接口层使用 FastAPI，借助类型注解完成请求校验与接口文档生成，并以守护线程承载搜索会话。数据持久化使用 SQLite，单个文件随程序分发，无需安装数据库服务。
+
+\section{前端技术}
+
+前端使用 Vue 3 组合式 API 与 Pinia。转子位置、环设置、插线板在多页面之间共享，任一项变化后爆炸视图、解剖图与信号路径都依赖同一份配置重新计算。可视化以 SVG 为主，便于把 26 个触点、13 对配线与 10 段信号路径按极坐标精确摆放。
+
+技术选型如表~\ref{tab:stack} 所示。
+
+\begin{table}[htbp]
+  \centering
+  \caption{平台技术选型}
+  \label{tab:stack}
+  \begin{tabular}{lll}
+    \toprule
+    层次 & 技术 & 用途 \\
+    \midrule
+    后端语言 & Python 3.13 & 加解密引擎、密码分析与 Bombe \\
+    后端框架 & FastAPI & REST 接口与接口文档 \\
+    数据库 & SQLite & 配置、实验记录、挑战与问卷 \\
+    前端框架 & Vue 3 & 单页应用与可视化组件 \\
+    状态管理 & Pinia & 跨页面共享密码机配置 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{本章小结}
+
+本章说明了平台使用的关键技术及选择理由：Python 保证算法可测试，FastAPI 保证接口契约清晰，SQLite 保证零配置部署，Vue 3 与 Pinia 保证多页面配置联动。

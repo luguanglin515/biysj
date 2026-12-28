@@ -1,0 +1,43 @@
+{
+  "reference": {
+    "english": 0.0667,
+    "random": 0.0385
+  },
+  "rows": [
+    {
+      "length": 50,
+      "english": 0.06041,
+      "caesar": 0.06041,
+      "enigma": 0.03592,
+      "random": 0.03347
+    },
+    {
+      "length": 100,
+      "english": 0.0598,
+      "caesar": 0.0598,
+      "enigma": 0.03899,
+      "random": 0.03899
+    },
+    {
+      "length": 200,
+      "english": 0.05965,
+      "caesar": 0.05965,
+      "enigma": 0.03744,
+      "random": 0.03704
+    },
+    {
+      "length": 500,
+      "english": 0.06375,
+      "caesar": 0.06375,
+      "enigma": 0.03834,
+      "random": 0.03808
+    },
+    {
+      "length": 1000,
+      "english": 0.06481,
+      "caesar": 0.06481,
+      "enigma": 0.03835,
+      "random": 0.0383
+    }
+  ]
+}

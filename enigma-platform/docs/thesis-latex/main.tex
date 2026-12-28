@@ -1,0 +1,267 @@
+% !TeX program = xelatex
+% 玉溪师范学院 计算机科学与技术专业 本科毕业论文 LaTeX 模板
+% 编译：xelatex main.tex（跑两遍生成目录）
+\documentclass[UTF8, a4paper, zihao=-4, fontset=windows, openany]{ctexbook}
+
+% ---------- 页面与版式 ----------
+\usepackage[top=2.54cm, bottom=2.54cm, left=3.17cm, right=3.17cm]{geometry}
+\usepackage{fancyhdr}
+\usepackage{tocloft}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{amsmath, amssymb}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{figs/}}
+
+% ---------- 字体 ----------
+\setmainfont{Times New Roman}
+\setCJKmainfont[AutoFakeBold=2]{SimSun}          % 宋体
+\setCJKsansfont[AutoFakeBold=2]{SimHei}          % 黑体
+\setCJKmonofont{FangSong}        % 仿宋
+\newCJKfontfamily\kai[AutoFakeBold=2]{KaiTi}     % 楷体
+\newCJKfontfamily\hei[AutoFakeBold=2]{SimHei}    % 黑体
+
+% ---------- 段落 ----------
+\setlength{\parindent}{2em}
+\linespread{1.25}
+
+% ---------- 标题格式（宋体、加粗；一级居中） ----------
+\ctexset{
+  chapter = {
+    name = {,},
+    number = \arabic{chapter},
+    aftername = \quad,
+    format = \centering\songti\zihao{3}\bfseries,
+    beforeskip = 12pt,
+    afterskip = 18pt,
+  },
+  section = {
+    number = \arabic{chapter}.\arabic{section},
+    aftername = \quad,
+    format = \songti\zihao{-3}\bfseries\raggedright,
+    beforeskip = 10pt,
+    afterskip = 6pt,
+  },
+  subsection = {
+    number = \arabic{chapter}.\arabic{section}.\arabic{subsection},
+    aftername = \quad,
+    format = \songti\zihao{4}\bfseries\raggedright,
+    beforeskip = 8pt,
+    afterskip = 4pt,
+  },
+}
+
+% ---------- 页眉页脚：页眉章标题，页脚 "- 1 -" ----------
+\fancypagestyle{main}{
+  \fancyhf{}
+  \fancyhead[C]{\songti\zihao{5}\leftmark}
+  \fancyfoot[C]{\songti\zihao{5}\bfseries\thepage}
+  \renewcommand{\headrulewidth}{0.4pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+\fancypagestyle{front}{
+  \fancyhf{}
+  \fancyhead[C]{\songti\zihao{5}\leftmark}
+  \fancyfoot[C]{\songti\zihao{5}\bfseries\thepage}
+  \renewcommand{\headrulewidth}{0.4pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+% 章首页也使用相同页眉页脚
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyhead[C]{\songti\zihao{5}\leftmark}
+  \fancyfoot[C]{\songti\zihao{5}\bfseries\thepage}
+  \renewcommand{\headrulewidth}{0.4pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+\pagestyle{main}
+% 页眉只显示章名，不带章号
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+
+% ---------- 图、表、公式编号：章-序号 ----------
+\renewcommand{\thefigure}{\thechapter-\arabic{figure}}
+\renewcommand{\thetable}{\thechapter-\arabic{table}}
+\renewcommand{\theequation}{\thechapter-\arabic{equation}}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+
+\DeclareCaptionFont{heiwu}{\hei\zihao{5}}
+\captionsetup{font=heiwu, labelsep=quad, justification=centering}
+\captionsetup[table]{position=top, skip=4pt}
+\captionsetup[figure]{position=bottom, skip=4pt}
+
+% ---------- 目录 ----------
+\renewcommand{\cftchapfont}{\songti\bfseries}
+\renewcommand{\cftchappagefont}{\songti}
+\renewcommand{\cftsecfont}{\songti}
+\renewcommand{\cftsecpagefont}{\songti}
+\setlength{\cftbeforechapskip}{6pt}
+\renewcommand{\contentsname}{目\quad 录}
+
+% ---------- 参考文献 ----------
+\renewcommand{\bibname}{参考文献}
+\let\oldbib\thebibliography
+\renewcommand{\thebibliography}[1]{%
+  \clearpage
+  \chapter*{\bibname}%
+  \addcontentsline{toc}{chapter}{\bibname}%
+  \markboth{\bibname}{\bibname}%
+  \zihao{-4}\linespread{1.1}\selectfont%
+  \begin{list}{[\arabic{enumi}]}{%
+    \settowidth\labelwidth{[#1]}%
+    \leftmargin\labelwidth \advance\leftmargin\labelsep
+    \usecounter{enumi}%
+    \setlength{\itemsep}{1pt}%
+    \setlength{\parsep}{0pt}%
+  }%
+}
+\renewcommand{\endthebibliography}{\end{list}}
+
+% ---------- 代码 ----------
+\lstset{
+  basicstyle=\ttfamily\zihao{5},
+  backgroundcolor=\color{gray!8},
+  frame=none,
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+}
+
+\begin{document}
+
+% ======================================================================
+% 封面
+% ======================================================================
+\begin{titlepage}
+  \newgeometry{top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm}
+  \thispagestyle{empty}
+  \centering
+  \vspace*{1.2cm}
+
+  {\hei\zihao{1}\bfseries 玉溪师范学院}\\[0.3cm]
+  {\songti\zihao{3} 本科生毕业论文}\\[2.0cm]
+
+  {\kai\fontsize{18pt}{24pt}\selectfont\bfseries 恩尼格玛密码机交互仿真与}\\[0.2cm]
+  {\kai\fontsize{18pt}{24pt}\selectfont\bfseries 密码分析教学平台的设计与实现}\\[2.2cm]
+
+  \kai\fontsize{20pt}{26pt}\selectfont
+  \renewcommand{\arraystretch}{1.8}
+  \begin{tabular}{r@{\quad}l}
+    姓\qquad 名 & 陆光林 \\
+    学\qquad 号 & 2023010127 \\
+    学\qquad 院 & 工学院 \\
+    专\qquad 业 & 计算机科学与技术 \\
+    导\qquad 师 & 刘西莹 \\
+    职\qquad 称 & 助教 \\
+  \end{tabular}
+
+  \vfill
+  {\songti\zihao{3} 二〇二六年六月}
+  \restoregeometry
+\end{titlepage}
+
+% ======================================================================
+% 原创性声明
+% ======================================================================
+\newpage
+\thispagestyle{empty}
+\begin{center}
+  {\songti\zihao{3}\bfseries 原\quad 创\quad 性\quad 声\quad 明}
+\end{center}
+\vspace{0.5cm}
+
+\begingroup
+\zihao{4}\setstretch{1.5}
+本人郑重声明：所呈交的学位论文，是本人在指导教师的指导下，独立进行研究工作所取得的成果。除文中已经注明引用的内容外，本论文不包含任何其他个人或集体已经发表或撰写过的科研成果。对本文的研究做出重要贡献的个人和集体，均已在文中以明确方式标明。本声明的法律责任由本人承担。
+
+\vspace{2.5cm}
+\hspace{2em}论文作者签名：\underline{\hspace{4cm}}\qquad 日期：\underline{\hspace{1.2cm}}年\underline{\hspace{0.8cm}}月\underline{\hspace{0.8cm}}日
+\endgroup
+
+\vspace{1.5cm}
+\begin{center}
+  {\songti\zihao{3}\bfseries 关于学位论文使用授权的声明}
+\end{center}
+\vspace{0.3cm}
+\begingroup
+\zihao{4}\setstretch{1.5}
+本人完全了解玉溪师范学院有关保留、使用学位论文的规定，同意学校保留或向国家有关部门或机构送交论文的复印件和电子版，允许论文被查阅和借阅；本人授权玉溪师范学院可以将本学位论文的全部或部分内容编入有关数据库进行检索，可以采用影印、缩印或其他复制手段保存论文和汇编本学位论文。保密论文在解密后应遵守此规定。
+
+\vspace{2.2cm}
+\hspace{2em}论文作者签名：\underline{\hspace{3.2cm}}\qquad 导师签名：\underline{\hspace{3.2cm}}
+
+\vspace{0.8cm}
+\hspace{2em}日期：\underline{\hspace{1.2cm}}年\underline{\hspace{0.8cm}}月\underline{\hspace{0.8cm}}日
+\endgroup
+
+% ======================================================================
+% 前置部分：摘要、Abstract、目录（罗马页码）
+% ======================================================================
+\newpage
+\pagenumbering{Roman}
+\pagestyle{front}
+\markboth{摘\quad 要}{摘\quad 要}
+
+\chapter*{摘\quad 要}
+\addcontentsline{toc}{chapter}{摘\quad 要}
+\zihao{-4}\setstretch{1.5}
+
+本文设计并实现了一个面向网络安全教学的恩尼格玛虚拟实验平台。平台后端以纯 Python 实现转子坐标变换、缺口步进与双步进、n-gram 评分、已知明文剪枝、全空间搜索以及 Bombe 的菜单构造与插线板推导，提供 55 个 REST 接口；前端基于 Vue 3 与 Pinia 实现八个页面，提供爆炸视图、转子解剖、信号路径回放、八组实验、四步破解工作台与四转子演算。平台围绕历史测试向量与数学性质构建了 63 项自动化测试，实验表明 20～200 字母密文的 Top-1 命中率为 92.5\%～97.5\%，全空间搜索耗时 0.27～2.09 秒。
+
+\vspace{0.5cm}
+\noindent{\songti\bfseries 关键词：}恩尼格玛；密码学教学；可视化仿真；密码分析；Bombe
+\setstretch{1.25}
+
+% ---------- Abstract ----------
+\chapter*{Abstract}
+\markboth{Abstract}{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+\zihao{-4}\setstretch{1.5}
+
+This thesis designs and implements an interactive Enigma virtual laboratory for cybersecurity education. The back end implements rotor coordinate transformation, notch stepping and double stepping, n-gram scoring, crib pruning, exhaustive key search and a full Bombe in pure Python, exposing 55 REST endpoints. The front end, built on Vue 3 and Pinia, provides eight pages including an exploded view, a rotor anatomy, a signal path replay, eight guided experiments, a four-step cryptanalysis workbench and an M4 four-rotor page. Sixty-three automated tests are built around historical test vectors and mathematical properties. Experiments show that the Top-1 success rate ranges from 92.5\% to 97.5\% for ciphertexts of 20 to 200 letters.
+
+\vspace{0.5cm}
+\noindent{\bfseries Key words: }Enigma; cryptography education; visual simulation; cryptanalysis; Bombe
+\setstretch{1.25}
+
+% ---------- 目录 ----------
+\clearpage
+\tableofcontents
+
+% ======================================================================
+% 正文（阿拉伯页码，页脚 "- 1 -"）
+% ======================================================================
+\clearpage
+\pagenumbering{arabic}
+\renewcommand{\thepage}{- \arabic{page} -}
+\pagestyle{main}
+
+\input{chapters/01-intro}
+\input{chapters/02-tech}
+\input{chapters/03-require}
+\input{chapters/04-design}
+\input{chapters/05-impl}
+\input{chapters/06-test}
+\input{chapters/07-conclusion}
+
+% ---------- 参考文献 ----------
+\input{back/refs}
+
+% ---------- 致谢 ----------
+\clearpage
+\chapter*{致\quad 谢}
+\addcontentsline{toc}{chapter}{致\quad 谢}
+\markboth{致\quad 谢}{致\quad 谢}
+
+感谢指导老师在选题、结构与论证上的指导；感谢学院提供的实验环境与课程支持；感谢参与试用的同学在问卷中留下的真实反馈；感谢家人一直以来的支持与理解。
+
+\end{document}
